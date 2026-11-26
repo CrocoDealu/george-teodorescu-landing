@@ -84,15 +84,16 @@ if (svg) {
     const lines = george ? ["George", "Teodorescu"] : companion ? ["Constantin", "Brâncuși"] : wrapName(p.name);
     const labelY = y + r + 17;
     const picture = george ? `<image class="portrait" href="assets/img/george-teodorescu.jpg" x="${x - r + 4}" y="${y - r + 4}" width="${(r - 4) * 2}" height="${(r - 4) * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#george-portrait)"/>` : "";
+    const companionPortrait = companion ? `<image class="portrait" href="assets/img/constantin-brancusi.jpg" x="${x - r + 4}" y="${y - r + 4}" width="${(r - 4) * 2}" height="${(r - 4) * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#brancusi-portrait)" role="img" aria-label="Portretul lui Constantin Brâncuși"/>` : "";
     const monogram = companion ? `<text class="monogram" x="${x}" y="${y + 11}">CB</text>` : "";
     return `<g class="node${george ? " center" : companion ? " companion" : ""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
-      ${george ? `<circle cx="${x}" cy="${y}" r="${r}"/>${picture}<circle class="portrait-frame" cx="${x}" cy="${y}" r="${r}"/>` : `<circle cx="${x}" cy="${y}" r="${r}"/>${monogram}`}
+      ${george ? `<circle cx="${x}" cy="${y}" r="${r}"/>${picture}<circle class="portrait-frame" cx="${x}" cy="${y}" r="${r}"/>` : companion ? `<circle cx="${x}" cy="${y}" r="${r}"/>${companionPortrait}<circle class="portrait-frame" cx="${x}" cy="${y}" r="${r}"/>` : `<circle cx="${x}" cy="${y}" r="${r}"/>${monogram}`}
       <text class="${george ? "central-label" : companion ? "companion-label" : ""}" x="${x}" y="${labelY}">${lines.map((line, n) => `<tspan x="${x}" dy="${n ? 18 : 0}">${line}</tspan>`).join("")}</text>
       ${p.place && !george && !companion ? `<text class="sub" x="${x}" y="${labelY + lines.length * 15}">${p.place}</text>` : ""}
     </g>`;
   };
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.innerHTML = `<defs><clipPath id="george-portrait"><circle cx="${pos.george[0]}" cy="${pos.george[1]}" r="${96 - 4}"/></clipPath></defs>` + edges.map(line).join("") + PEOPLE.map(node).join("");
+  svg.innerHTML = `<defs><clipPath id="george-portrait"><circle cx="${pos.george[0]}" cy="${pos.george[1]}" r="${96 - 4}"/></clipPath><clipPath id="brancusi-portrait"><circle cx="${pos.brancusi[0]}" cy="${pos.brancusi[1]}" r="${68 - 4}"/></clipPath></defs>` + edges.map(line).join("") + PEOPLE.map(node).join("");
 
   const panel = document.querySelector(".panel");
   const select = id => {

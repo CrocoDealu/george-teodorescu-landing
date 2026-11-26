@@ -30,10 +30,10 @@ const PEOPLE = [
   ].map((name, n) => ({
     id: `circle-${n + 1}`,
     name,
-    role: "",
+    role: name === "Oscar Han" ? "Sculptor" : "",
     place: "",
-    years: "",
-    relation: "Detaliile legăturii cu George Teodorescu urmează să fie documentate.",
+    years: name === "Oscar Han" ? "3 decembrie 1891 – 14 februarie 1976" : "",
+    relation: name === "Oscar Han" ? "A fost profesorul lui George Teodorescu la disciplina Sculptură-Modelaj, la Academia de Arte Frumoase din București." : "Detaliile legăturii cu George Teodorescu urmează să fie documentate.",
   })),
 ];
 
