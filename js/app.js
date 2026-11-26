@@ -106,6 +106,7 @@ if (svg) {
       ${p.role ? `<p class="label muted">${p.role}</p>` : ""}
       <h2>${p.name}</h2>
       ${p.place || p.years ? `<p class="muted">${[p.place, p.years].filter(Boolean).join(" · ")}</p>` : ""}
+      ${p.image ? `<figure class="person-portrait"><img src="${p.image}" alt="Portretul lui ${p.name}"><figcaption>Sursa fotografiei: <a class="link" href="${p.source}">Wikipedia</a></figcaption></figure>` : ""}
       <hr class="rule">
       <p>${p.relation}</p>
       ${items.length ? `<p class="label">Lucrări și documente</p><ul>${items.map(i =>

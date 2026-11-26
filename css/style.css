@@ -171,6 +171,9 @@ a.card:hover { border-color: var(--accent); }
 .panel h2 { font-size: 2rem; margin-bottom: .2rem; }
 .panel ul { padding-left: 1.1rem; }
 .panel li { margin-bottom: .5rem; }
+.panel .person-portrait { margin: 1rem 0; }
+.panel .person-portrait img { display: block; width: min(100%, 18rem); height: auto; }
+.panel .person-portrait figcaption { margin-top: .4rem; font-size: .85rem; }
 
 /* About, Contact */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
