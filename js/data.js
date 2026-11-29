@@ -38,7 +38,7 @@ const PEOPLE = [
     sourceLabel: name === "Oscar Walter Cisek" || name === "Hedda Sterne" ? "Wikipedia" : name === "Natalia Dumitresco" ? "artEXIT" : "",
     imageCredit: name === "Natalia Dumitresco" ? "Foto: Succession Brancusi · © ADAGP, Paris / Artists Rights Society (ARS), New York" : "",
     imageAlt: name === "Natalia Dumitresco" ? "Natalia Dumitresco în atelierul din Impasse Ronsin, Paris, în 1956" : "",
-    relation: name === "Oscar Han" ? "A fost profesorul lui George Teodorescu la disciplina Sculptură-Modelaj, la Academia de Arte Frumoase din București." : "Detaliile legăturii cu George Teodorescu urmează să fie documentate.",
+    relation: name === "Oscar Han" ? "A fost profesorul lui George Teodorescu la disciplina Sculptură-Modelaj, la Academia de Arte Frumoase din București." : name === "Medi Dinu (Margareta Wechsler)" ? "Relația cu George Teodorescu este atestată de corespondența din 1938–1939." : "Detaliile legăturii cu George Teodorescu urmează să fie documentate.",
   })),
 ];
 

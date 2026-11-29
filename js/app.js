@@ -125,3 +125,28 @@ if (svg) {
   addEventListener("hashchange", () => select(location.hash.slice(1)));
   select(location.hash.slice(1));
 }
+
+// Narrative Circle: keep earlier biographical notes, portraits and citations available
+// as a secondary reference while the main page follows documented relationships.
+const circlePeople = document.querySelector("#circle-people");
+if (circlePeople) {
+  const records = PEOPLE.filter(p => p.id !== "george");
+  circlePeople.innerHTML = records.map(p => `
+    <article class="circle-record" id="${p.id}">
+      ${p.image ? `<figure><img src="${p.image}" alt="${p.imageAlt || `Portretul lui ${p.name}`}"/><figcaption>${p.imageCredit ? `${p.imageCredit}. ` : ""}${p.source ? `Sursa fotografiei: <a class="link" href="${p.source}">${p.sourceLabel}</a>` : ""}</figcaption></figure>` : ""}
+      <p class="label muted">${[p.role, p.years].filter(Boolean).join(" · ") || "Fișă biografică"}</p>
+      <h3>${p.name}</h3>
+      ${p.relation ? `<p>${p.relation}</p>` : ""}
+    </article>`).join("");
+
+  const openRecordFromHash = () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const details = target?.closest("details");
+    if (details) {
+      details.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    }
+  };
+  addEventListener("hashchange", openRecordFromHash);
+  openRecordFromHash();
+}
