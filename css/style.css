@@ -147,6 +147,37 @@ a.card:hover { border-color: var(--accent); }
 .archive .id { float: right; }
 .archive h2 { font-size: 1.5rem; margin-bottom: .4rem; }
 .archive .people { font-size: .9rem; margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--rule); }
+.work-open-image { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.work-open-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.work-title { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.work-title:hover { color: var(--accent); }
+
+/* Work presentation dialog */
+.work-dialog { width: min(1120px, calc(100% - 2rem)); max-width: none; max-height: calc(100vh - 2rem); padding: 0; overflow: hidden; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 1.5rem 5rem rgb(0 0 0 / .28); }
+.work-dialog::backdrop { background: rgb(25 21 17 / .72); }
+.work-dialog-panel { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr); max-height: calc(100vh - 2rem); }
+.work-dialog-close { position: absolute; z-index: 2; top: .75rem; right: .75rem; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font: 1.8rem/1 var(--body); cursor: pointer; }
+.work-dialog-close:hover { border-color: var(--accent); color: var(--accent); }
+.work-dialog-figure { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 420px; max-height: calc(100vh - 2rem); margin: 0; padding: 2.5rem 1.5rem 3rem; background: #e8e2d8; }
+.work-dialog-image { display: block; width: 100%; height: min(72vh, 760px); object-fit: contain; }
+.work-dialog-caption { margin-top: .65rem; color: var(--muted); text-align: center; font-size: .9rem; }
+.work-gallery-controls { position: absolute; left: 50%; bottom: .65rem; transform: translateX(-50%); display: flex; align-items: center; gap: .85rem; }
+.work-gallery-controls[hidden] { display: none; }
+.work-gallery-controls button { width: 2.2rem; height: 2.2rem; border: 1px solid var(--rule); border-radius: 50%; background: var(--card); color: var(--ink); font: 1.5rem/1 var(--body); cursor: pointer; }
+.work-gallery-controls button:hover { border-color: var(--accent); color: var(--accent); }
+.work-gallery-count { min-width: 3.5rem; color: var(--muted); font-size: .9rem; text-align: center; }
+.work-dialog-copy { max-height: calc(100vh - 2rem); padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3.5vw, 3rem) 2rem; overflow-y: auto; }
+.work-dialog-meta { margin: 0 3rem .55rem 0; }
+.work-dialog-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; margin: 0 2.8rem 1rem 0; }
+.work-dialog-copy h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.1rem); }
+.work-dialog-year { color: var(--accent); font: 500 1.45rem/1.2 var(--display); white-space: nowrap; }
+.work-dialog-location { margin: -.35rem 0 1.4rem; color: var(--muted); }
+.work-dialog-location strong { color: var(--ink); font-weight: 500; }
+.work-dialog-description p { margin: 0 0 1rem; }
+.work-dialog-references { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
+.work-dialog-references h3 { margin: 0 0 .4rem; font: 500 .8rem/1.4 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.work-dialog-references ul { margin: 0; padding-left: 1.1rem; }
+.work-dialog [hidden] { display: none !important; }
 
 /* Circle */
 .circle { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 2rem; align-items: start; }
@@ -246,6 +277,12 @@ a.card:hover { border-color: var(--accent); }
   .circle-episode-copy { padding-left: 1.6rem; }
   .circle-featured-person { align-items: flex-start; }
   .circle-featured-person img { width: 78px; height: 78px; }
+  .work-dialog { width: calc(100% - 1rem); max-height: calc(100vh - 1rem); }
+  .work-dialog-panel { grid-template-columns: 1fr; max-height: calc(100vh - 1rem); overflow-y: auto; }
+  .work-dialog-figure { min-height: 0; max-height: 50vh; padding: 2.8rem 1rem 2.8rem; }
+  .work-dialog-image { height: min(42vh, 420px); }
+  .work-dialog-copy { max-height: none; overflow: visible; padding: 1.5rem 1.35rem 2rem; }
+  .work-dialog-heading { margin-right: 2.5rem; }
 }
 
 /* Work-in-progress strip */

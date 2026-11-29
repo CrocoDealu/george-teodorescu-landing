@@ -20,12 +20,13 @@ if (strip) {
 const archive = document.querySelector(".archive");
 if (archive) {
   const items = ITEMS.filter(i => i.kind === archive.dataset.kind);
+  const isWork = archive.dataset.kind === "work";
   archive.innerHTML = items.map(i => `
     <article class="card" id="${i.id}" data-type="${i.type}">
-      <img class="${i.image ? "archive-photo" : ""}" src="${i.image || "assets/img/placeholder.svg"}" alt="${i.image ? i.title : `[Imagine: ${i.title}]`}">
+      ${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork && i.image ? "archive-photo" : ""}" src="${i.image || "assets/img/placeholder.svg"}" alt="${i.imageAlt || (i.image ? i.title : `[Imagine: ${i.title}]`)}">${isWork ? `</button>` : ""}
       <div class="card-body">
         <div class="meta">${[i.type, i.date, i.place].filter(Boolean).join(" · ")} <span class="id">${i.id}</span></div>
-        <h2>${i.title}</h2>
+        <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.title}</h2>
         ${i.text ? `<p>${i.text}</p>` : ""}
         ${i.people.length ? `<div class="people">Alături de ${i.people.map(personLink).join(", ")}</div>` : ""}
       </div>
@@ -44,6 +45,75 @@ if (archive) {
       c.hidden = !(f === "all" || c.dataset.type === f);
     });
   });
+
+  if (isWork) {
+    const dialog = document.querySelector("#work-dialog");
+    if (dialog) {
+      const modalImage = dialog.querySelector(".work-dialog-image");
+      const modalCaption = dialog.querySelector(".work-dialog-caption");
+      const galleryControls = dialog.querySelector(".work-gallery-controls");
+      const galleryCount = dialog.querySelector(".work-gallery-count");
+      const modalTitle = dialog.querySelector("#work-dialog-title");
+      const modalYear = dialog.querySelector(".work-dialog-year");
+      const modalMeta = dialog.querySelector(".work-dialog-meta");
+      const modalLocation = dialog.querySelector(".work-dialog-location");
+      const modalDescription = dialog.querySelector(".work-dialog-description");
+      const modalReferences = dialog.querySelector(".work-dialog-references");
+      const modalReferenceList = modalReferences.querySelector("ul");
+      let currentGallery = [];
+      let currentImage = 0;
+
+      const renderGalleryImage = () => {
+        const photo = currentGallery[currentImage];
+        modalImage.src = photo.src;
+        modalImage.alt = photo.alt || modalTitle.textContent;
+        modalCaption.textContent = photo.caption || "";
+        galleryControls.hidden = currentGallery.length < 2;
+        galleryCount.textContent = currentGallery.length > 1 ? `${currentImage + 1} / ${currentGallery.length}` : "";
+      };
+      const moveGallery = step => {
+        currentImage = (currentImage + step + currentGallery.length) % currentGallery.length;
+        renderGalleryImage();
+      };
+      const openWork = id => {
+        const item = items.find(work => work.id === id);
+        if (!item) return;
+        modalTitle.textContent = item.title;
+        modalMeta.textContent = item.type || "";
+        const knownYear = item.date && !/[\[\]]/.test(item.date);
+        modalYear.textContent = knownYear ? item.date : "";
+        modalYear.hidden = !knownYear;
+        modalLocation.hidden = !item.place;
+        modalLocation.innerHTML = item.place ? `<strong>${item.locationLabel || "Loc"}:</strong> ${item.place}` : "";
+        modalDescription.innerHTML = item.description || (item.text ? `<p>${item.text}</p>` : "");
+        currentGallery = item.gallery?.length ? item.gallery : [{
+          src: item.image || "assets/img/placeholder.svg",
+          alt: item.imageAlt || `[Fotografie de completat pentru ${item.title}]`,
+          caption: item.imageCredit || "",
+        }];
+        currentImage = 0;
+        renderGalleryImage();
+        const references = item.references || [];
+        modalReferenceList.innerHTML = references.map(reference => `<li>${reference.url ? `<a class="link" href="${reference.url}" target="_blank" rel="noopener noreferrer">${reference.label || reference.url}</a>` : (reference.label || reference)}</li>`).join("");
+        modalReferences.hidden = references.length === 0;
+        dialog.showModal();
+      };
+
+      archive.addEventListener("click", event => {
+        const trigger = event.target.closest("[data-work-open]");
+        if (trigger) openWork(trigger.dataset.workOpen);
+      });
+      dialog.querySelector(".work-dialog-close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+      dialog.querySelector(".work-gallery-prev").addEventListener("click", () => moveGallery(-1));
+      dialog.querySelector(".work-gallery-next").addEventListener("click", () => moveGallery(1));
+      dialog.addEventListener("keydown", event => {
+        if (currentGallery.length < 2) return;
+        if (event.key === "ArrowLeft") moveGallery(-1);
+        if (event.key === "ArrowRight") moveGallery(1);
+      });
+    }
+  }
 
   // Cards are rendered after load, so the browser can't jump to #D-001 by itself.
   const target = location.hash && document.getElementById(location.hash.slice(1));
