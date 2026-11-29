@@ -1,0 +1,98 @@
+.life-page-head h1 { margin-top: .25rem; }
+.life-page-head .life-subtitle {
+  max-width: none;
+  margin-top: .55rem;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-style: italic;
+}
+.life-overview-placeholder { color: var(--muted); }
+
+.life-page { padding-bottom: 3rem; }
+.life-map { margin: 0 0 3rem; overflow-x: auto; padding: .65rem 0 .8rem; }
+.life-map ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(145px, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.life-map ol::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--rule);
+  content: "";
+}
+.life-map a {
+  position: relative;
+  display: flex;
+  min-height: 8rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+  padding: 1rem .85rem .5rem;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.life-map a::before {
+  position: absolute;
+  top: 0;
+  left: .85rem;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+  content: "";
+  transform: translateY(-50%);
+}
+.life-map a:hover .life-map-title,
+.life-map a:focus-visible .life-map-title { color: var(--accent); }
+.life-map-number { color: var(--accent); font-size: .8rem; letter-spacing: .14em; }
+.life-map-title { font-family: var(--display); font-size: 1.2rem; line-height: 1.1; }
+.life-map-period { color: var(--muted); font-size: .88rem; line-height: 1.25; }
+
+.life-chapters { display: grid; gap: 1rem; }
+.life-chapter {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding: clamp(1.25rem, 3.4vw, 2.5rem);
+  border: 1px solid var(--rule);
+  background: var(--card);
+  scroll-margin-top: 1.5rem;
+}
+.life-chapter:target { border-color: var(--accent); }
+.life-chapter-index span { color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.life-chapter-index strong {
+  display: block;
+  margin-top: .2rem;
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 3.8rem;
+  font-weight: 400;
+  line-height: .95;
+}
+.life-chapter-content h2 { max-width: 34em; font-size: clamp(1.65rem, 3vw, 2.35rem); }
+.life-existing-entry { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.life-existing-entry h3 { margin: .35rem 0 .55rem; font-size: 1.45rem; }
+.life-existing-date { color: var(--accent); font-family: var(--display); font-size: 1.1rem; }
+.life-material-image { width: min(100%, 420px); height: auto; margin-top: 1rem; filter: sepia(.3); }
+.life-placeholder { min-height: 2rem; margin: .8rem 0 1rem; color: var(--muted); }
+.life-materials { margin: 0; padding-top: .75rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 700px) {
+  .life-map { overflow: visible; }
+  .life-map ol { display: block; padding-left: 6px; }
+  .life-map ol::before { top: .7rem; right: auto; bottom: .7rem; left: 4px; border-top: 0; border-left: 1px solid var(--rule); }
+  .life-map a { display: grid; min-height: 0; grid-template-columns: 2.3rem minmax(0, 1fr); grid-template-rows: auto auto; gap: .05rem .3rem; padding: .45rem 0 .9rem 1.2rem; }
+  .life-map a::before { top: 1rem; left: -2px; }
+  .life-map-number { grid-column: 1; grid-row: 1 / span 2; }
+  .life-map-title, .life-map-period { grid-column: 2; }
+  .life-chapter { grid-template-columns: 3.2rem minmax(0, 1fr); gap: 1rem; }
+  .life-chapter-index span { font-size: .62rem; letter-spacing: .04em; }
+  .life-chapter-index strong { font-size: 2.6rem; }
+}
