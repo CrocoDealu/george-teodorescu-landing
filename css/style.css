@@ -215,7 +215,7 @@ a.card:hover { border-color: var(--accent); }
 .circle-record p:last-child { margin-bottom: 0; }
 .about-copy { padding-bottom: 4rem; }
 .about-copy .prose { max-width: 52em; margin: 0 auto; }
-.about-copy .prose p { margin: 0 0 .7em; font-size: 1.2rem; }
+.about-copy .prose p { margin: 0 0 .7em; font-size: 1.2rem; text-align: justify; }
 
 /* About, Contact */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
