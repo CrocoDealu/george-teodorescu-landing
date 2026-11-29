@@ -148,7 +148,7 @@ a.card:hover { border-color: var(--accent); }
 .archive h2 { font-size: 1.5rem; margin-bottom: .4rem; }
 .archive .people { font-size: .9rem; margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--rule); }
 .work-open-image { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.work-open-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.work-open-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #e8e2d8; }
 .work-title { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .work-title:hover { color: var(--accent); }
 
@@ -279,8 +279,8 @@ a.card:hover { border-color: var(--accent); }
   .circle-featured-person img { width: 78px; height: 78px; }
   .work-dialog { width: calc(100% - 1rem); max-height: calc(100vh - 1rem); }
   .work-dialog-panel { grid-template-columns: 1fr; max-height: calc(100vh - 1rem); overflow-y: auto; }
-  .work-dialog-figure { min-height: 0; max-height: 50vh; padding: 2.8rem 1rem 2.8rem; }
-  .work-dialog-image { height: min(42vh, 420px); }
+  .work-dialog-figure { min-height: 0; max-height: none; padding: 2.8rem 1rem 3.6rem; }
+  .work-dialog-image { height: min(56vh, 560px); }
   .work-dialog-copy { max-height: none; overflow: visible; padding: 1.5rem 1.35rem 2rem; }
   .work-dialog-heading { margin-right: 2.5rem; }
 }
