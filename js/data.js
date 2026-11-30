@@ -44,9 +44,9 @@ const PEOPLE = [
 
 // kind: "work" | "document". type drives the filters. added (YYYY-MM-DD) feeds "Recently added" on Home.
 const ITEMS = [
-  { id: "W-001", added: "2026-01-10", kind: "work", type: "Sculptură", title: "[Formă fără titlu]", date: "[cca 1938]", place: "Paris",
+  { id: "W-001", added: "2026-01-10", kind: "work", type: "Sculptură", inWorkIndex: false, title: "[Formă fără titlu]", date: "[cca 1938]", place: "Paris",
     text: "[Text de completat: material, dimensiuni și locul actual.]", people: ["brancusi"] },
-  { id: "W-004", added: "2026-09-04", kind: "work", type: "Sculptură", title: "[Cap]", date: "[1949]", place: "Buenos Aires",
+  { id: "W-004", added: "2026-09-04", kind: "work", type: "Sculptură", inWorkIndex: false, title: "[Cap]", date: "[1949]", place: "Buenos Aires",
     text: "[Text de completat: bronz.]", people: [] },
   { id: "W-005", added: "2026-11-29", kind: "work", type: "Sculptură", title: "Fântâna anotimpurilor", date: "1940", place: "Blocul Domnica, Calea Victoriei nr. 101, București",
     locationLabel: "Amplasament", description: "<p>Realizată în 1940, la comanda arhitectului Jean Văleanu, <em>Fântâna anotimpurilor</em> se află în curtea interioară a Blocului Domnica, de pe Calea Victoriei nr. 101, din București.</p><p>Ansamblul sculptural cuprinde patru reliefuri și poartă monograma GT, mărturie a prezenței lui George Teodorescu în arhitectura Bucureștiului anilor ’40.</p><p>În 1968, revista <em>Contemporanul</em> publica articolul „Salvați «Fântâna anotimpurilor»”, semnalând starea de degradare a lucrării. Păstrată la amplasamentul pentru care a fost concepută, fântâna rămâne una dintre mărturiile importante ale creației sculptorului.</p>",

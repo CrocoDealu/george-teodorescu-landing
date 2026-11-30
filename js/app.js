@@ -19,8 +19,8 @@ if (strip) {
 // Work and Archive: same catalogue, filtered by data-kind on the container
 const archive = document.querySelector(".archive");
 if (archive) {
-  const items = ITEMS.filter(i => i.kind === archive.dataset.kind);
   const isWork = archive.dataset.kind === "work";
+  const items = ITEMS.filter(i => i.kind === archive.dataset.kind && (!isWork || i.inWorkIndex !== false));
   archive.innerHTML = items.map(i => `
     <article class="card" id="${i.id}" data-type="${i.type}">
       ${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork && i.image ? "archive-photo" : ""}" src="${i.image || "assets/img/placeholder.svg"}" alt="${i.imageAlt || (i.image ? i.title : `[Imagine: ${i.title}]`)}">${isWork ? `</button>` : ""}
@@ -34,17 +34,19 @@ if (archive) {
 
   const types = [...new Set(items.map(i => i.type))];
   const filters = document.querySelector(".filters");
-  filters.innerHTML = [["all", "Toate"], ...types.map(t => [t, t])]
-    .map(([f, label], n) => `<button type="button" data-f="${f}" aria-pressed="${n === 0}">${label}</button>`).join("");
+  if (filters) {
+    filters.innerHTML = [["all", "Toate"], ...types.map(t => [t, t])]
+      .map(([f, label], n) => `<button type="button" data-f="${f}" aria-pressed="${n === 0}">${label}</button>`).join("");
 
-  filters.addEventListener("click", e => {
-    const f = e.target.dataset.f;
-    if (!f) return;
-    filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.target));
-    archive.querySelectorAll(".card").forEach(c => {
-      c.hidden = !(f === "all" || c.dataset.type === f);
+    filters.addEventListener("click", e => {
+      const f = e.target.dataset.f;
+      if (!f) return;
+      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.target));
+      archive.querySelectorAll(".card").forEach(c => {
+        c.hidden = !(f === "all" || c.dataset.type === f);
+      });
     });
-  });
+  }
 
   if (isWork) {
     const dialog = document.querySelector("#work-dialog");
