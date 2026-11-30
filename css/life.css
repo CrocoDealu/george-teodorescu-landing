@@ -85,6 +85,61 @@
 .life-placeholder { min-height: 2rem; margin: .8rem 0 1rem; color: var(--muted); }
 .life-materials { margin: 0; padding-top: .75rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
 
+/* Family history: editorial archive and expandable, documented family tree */
+.family-section { margin: 0 0 2.5rem; scroll-margin-top: 1.5rem; }
+.family-heading { max-width: 58rem; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--rule); background: var(--card); }
+.family-kicker { margin: 0 0 .45rem; color: var(--accent); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+.family-heading h2 { max-width: 24em; margin: 0; font-size: clamp(1.8rem, 4vw, 3.1rem); letter-spacing: .035em; }
+.family-subtitle { margin: .65rem 0 0; font-family: var(--display); font-size: clamp(1.2rem, 2.4vw, 1.65rem); font-style: italic; }
+.family-intro { max-width: 43rem; margin: 1.1rem 0 0; color: var(--muted); }
+.family-tree-panel { margin-top: 1.25rem; padding: clamp(1.25rem, 3.4vw, 2.5rem); border: 1px solid var(--rule); background: var(--card); }
+.family-panel-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.family-panel-heading h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.family-panel-heading > p { max-width: 26rem; margin: 0; color: var(--muted); font-size: .9rem; }
+.family-tree { max-width: 70rem; margin: 1.5rem auto 0; }
+.family-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 4vw, 4rem); }
+.family-branch { min-width: 0; padding: 1.15rem; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 60%, transparent); }
+.family-branch h4 { margin: 0 0 1rem; color: var(--muted); font-size: .78rem; font-weight: 400; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.family-couple { display: flex; align-items: center; justify-content: center; gap: .65rem; }
+.family-person { position: relative; min-width: 0; }
+.family-person summary { display: flex; min-height: 3.1rem; flex-direction: column; justify-content: center; padding: .65rem .85rem; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; font-family: var(--display); font-size: 1.1rem; line-height: 1.1; list-style: none; text-align: center; transition: border-color .2s ease, color .2s ease; }
+.family-person summary::-webkit-details-marker { display: none; }
+.family-person summary::after { margin-top: .22rem; color: var(--accent); content: "+ detalii"; font-family: var(--body); font-size: .65rem; letter-spacing: .06em; }
+.family-person[open] summary::after { content: "− închide"; }
+.family-person summary:hover, .family-person summary:focus-visible, .family-person[open] summary { border-color: var(--accent); color: var(--accent); }
+.family-person summary small { margin-top: .25rem; color: var(--muted); font-family: var(--body); font-size: .77rem; }
+.family-union { color: var(--accent); font-family: var(--display); font-size: 1.4rem; }
+.family-bio { position: absolute; z-index: 2; top: calc(100% + .4rem); left: 50%; width: min(17rem, 78vw); padding: .85rem 1rem; border: 1px solid var(--rule); background: var(--paper); box-shadow: 0 8px 24px rgb(0 0 0 / 12%); color: var(--ink); font-size: .86rem; transform: translateX(-50%); }
+.family-bio p { margin: 0 0 .45rem; }
+.family-bio p:last-child { margin-bottom: 0; }
+.family-record-status { color: var(--muted); font-size: .88rem; font-style: italic; }
+.family-children-link { width: 50%; height: 1.6rem; margin: 0 auto; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.family-person-centered { width: min(14rem, 100%); margin: 0 auto; }
+.family-collateral { margin-top: 1.5rem; padding-top: .85rem; border-top: 1px dashed var(--rule); }
+.family-collateral > p { margin: 0 0 .7rem; color: var(--muted); font-size: .78rem; text-align: center; }
+.family-collateral-names { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; }
+.family-collateral-names .family-person summary { min-height: 2.7rem; }
+.family-sibling-label { margin: .85rem 0 .65rem; color: var(--muted); font-size: .82rem; text-align: center; }
+.family-petrescu-children { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: .6rem; }
+.family-descendant-group { display: grid; align-content: start; gap: .5rem; }
+.family-descendant-person summary { border-style: dashed; font-size: 1rem; }
+.family-descendant-person summary::before { color: var(--accent); content: "↳ "; }
+.family-marriage { position: relative; max-width: 42rem; margin: 1.5rem auto 0; padding: 1rem; border: 1px solid var(--accent); background: var(--paper); text-align: center; }
+.family-marriage > p:first-child { margin: 0 0 .65rem; color: var(--accent); font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
+.family-marriage-line { position: absolute; bottom: 100%; left: 50%; height: 1.5rem; border-left: 1px solid var(--rule); }
+.family-couple-main { gap: 1rem; }
+.family-couple-main .family-person { flex: 1 1 0; }
+.family-document-note { margin: .85rem 0 0 !important; color: var(--muted) !important; font-size: .8rem !important; font-style: italic; }
+.family-children-link-main { width: 50%; height: 1.6rem; border-right: 1px solid var(--rule); border-bottom: 0; border-left: 1px solid var(--rule); }
+.family-sons { display: grid; grid-template-columns: repeat(2, minmax(0, 13rem)); justify-content: center; gap: clamp(1.5rem, 6vw, 5rem); }
+.family-tree-footnote { margin: 1.25rem 0 0; color: var(--muted); font-size: .83rem; font-style: italic; text-align: center; }
+.family-chapters { display: grid; gap: .75rem; margin-top: 1.25rem; }
+.family-chapter { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: .75rem 1rem; padding: clamp(1rem, 2.8vw, 1.75rem); border: 1px solid var(--rule); background: var(--card); }
+.family-chapter-index { margin: 0; color: var(--accent); font-family: var(--display); font-size: 2.5rem; line-height: 1; }
+.family-chapter h3 { margin: 0 0 .65rem; font-size: clamp(1.25rem, 2.3vw, 1.65rem); }
+.family-chapter p { max-width: 54rem; }
+.family-material-list { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .9rem; }
+
 @media (max-width: 700px) {
   .life-map { overflow: visible; }
   .life-map ol { display: block; padding-left: 6px; }
@@ -96,4 +151,15 @@
   .life-chapter { grid-template-columns: 3.2rem minmax(0, 1fr); gap: 1rem; }
   .life-chapter-index span { font-size: .62rem; letter-spacing: .04em; }
   .life-chapter-index strong { font-size: 2.6rem; }
+  .family-panel-heading { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  .family-branches { grid-template-columns: 1fr; gap: 1rem; }
+  .family-branch { padding: .85rem .65rem; }
+  .family-couple { gap: .45rem; }
+  .family-petrescu-children { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .family-person summary { padding: .55rem .45rem; font-size: 1rem; }
+  .family-couple-main { gap: .5rem; }
+  .family-marriage { padding: .85rem .6rem; }
+  .family-sons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .family-chapter { grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem .75rem; }
+  .family-chapter-index { font-size: 1.8rem; }
 }
