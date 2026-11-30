@@ -97,15 +97,15 @@
 .family-panel-heading h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); }
 .family-panel-heading > p { max-width: 26rem; margin: 0; color: var(--muted); font-size: .9rem; }
 .family-tree { max-width: 70rem; margin: 1.5rem auto 0; }
-.family-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 4vw, 4rem); }
-.family-branch { min-width: 0; padding: 1.15rem; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 60%, transparent); }
+.family-branches { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.family-branch { min-width: 0; padding: 1.15rem; border: 0; border-top: 1px solid var(--rule); background: transparent; }
 .family-branch h4 { margin: 0 0 1rem; color: var(--muted); font-size: .78rem; font-weight: 400; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .family-couple { display: flex; align-items: center; justify-content: center; gap: .65rem; }
 .family-person { position: relative; min-width: 0; }
 .family-person summary { display: flex; min-height: 3.1rem; flex-direction: column; justify-content: center; padding: .65rem .85rem; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; font-family: var(--display); font-size: 1.1rem; line-height: 1.1; list-style: none; text-align: center; transition: border-color .2s ease, color .2s ease; }
 .family-person summary::-webkit-details-marker { display: none; }
-.family-person summary::after { margin-top: .22rem; color: var(--accent); content: "↗ fișă"; font-family: var(--body); font-size: .65rem; letter-spacing: .06em; }
-.family-person[open] summary::after { content: "↗ fișă"; }
+.family-person summary::after { margin-top: .22rem; color: var(--accent); content: "↗"; font-family: var(--body); font-size: .8rem; }
+.family-person[open] summary::after { content: "↗"; }
 .family-person summary:hover, .family-person summary:focus-visible, .family-person[open] summary { border-color: var(--accent); color: var(--accent); }
 .family-person summary small { margin-top: .25rem; color: var(--muted); font-family: var(--body); font-size: .77rem; }
 .family-union { color: var(--accent); font-family: var(--display); font-size: 1.4rem; }
@@ -129,12 +129,14 @@
 .family-descendant-group { display: grid; align-content: start; gap: .5rem; }
 .family-descendant-person summary { border-style: dashed; font-size: 1rem; }
 .family-descendant-person summary::before { color: var(--accent); content: "↳ "; }
-.family-descendant-record { max-width: 58rem; margin: 1.35rem auto 0; padding: clamp(.9rem, 2.5vw, 1.5rem); border: 1px dashed var(--rule); background: var(--paper); text-align: center; }
+.family-descendant-record { max-width: 58rem; margin: 1.35rem auto 0; padding: clamp(.9rem, 2.5vw, 1.5rem); border: 0; border-top: 1px solid var(--rule); background: transparent; text-align: center; }
+.family-descendant-record:not(.family-andry-branch)::before { display: block; height: 1.5rem; margin: -1.5rem auto 0; color: var(--accent); content: "↓"; font-size: .85rem; }
 .family-descendant-record > h4, .family-descendant-record > h5 { margin: 0 0 .9rem; font-family: var(--display); font-size: 1.45rem; font-weight: 400; }
 .family-andry-branch { max-width: 42rem; background: var(--card); }
 .family-marriage { position: relative; max-width: 42rem; margin: 1.5rem auto 0; padding: 1rem; border: 1px solid var(--accent); background: var(--paper); text-align: center; }
 .family-marriage > p:first-child { margin: 0 0 .65rem; color: var(--accent); font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
-.family-marriage-line { position: absolute; bottom: 100%; left: 50%; height: 1.5rem; border-left: 1px solid var(--rule); }
+.family-marriage-line { position: absolute; bottom: 100%; left: 50%; height: 1.5rem; border-left: 1px solid var(--accent); }
+.family-marriage-line::after { position: absolute; bottom: -.2rem; left: -.35rem; color: var(--accent); content: "↓"; font-size: .85rem; }
 .family-couple-main { gap: 1rem; }
 .family-couple-main .family-person { flex: 1 1 0; }
 .family-document-note { margin: .85rem 0 0 !important; color: var(--muted) !important; font-size: .8rem !important; font-style: italic; }
