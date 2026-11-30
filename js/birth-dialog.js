@@ -1,9 +1,9 @@
-const birthTrigger = document.querySelector(".birth-trigger");
-const birthDialog = document.querySelector("#birth-details");
+document.querySelectorAll("[data-dialog-target]").forEach((trigger) => {
+  const dialog = document.getElementById(trigger.dataset.dialogTarget);
+  if (!dialog || typeof dialog.showModal !== "function") return;
 
-if (birthTrigger && birthDialog) {
-  birthTrigger.addEventListener("click", () => birthDialog.showModal());
-  birthDialog.addEventListener("click", event => {
-    if (event.target === birthDialog) birthDialog.close();
+  trigger.addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
   });
-}
+});
