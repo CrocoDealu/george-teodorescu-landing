@@ -104,8 +104,8 @@
 .family-person { position: relative; min-width: 0; }
 .family-person summary { display: flex; min-height: 3.1rem; flex-direction: column; justify-content: center; padding: .65rem .85rem; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; font-family: var(--display); font-size: 1.1rem; line-height: 1.1; list-style: none; text-align: center; transition: border-color .2s ease, color .2s ease; }
 .family-person summary::-webkit-details-marker { display: none; }
-.family-person summary::after { margin-top: .22rem; color: var(--accent); content: "+ detalii"; font-family: var(--body); font-size: .65rem; letter-spacing: .06em; }
-.family-person[open] summary::after { content: "− închide"; }
+.family-person summary::after { margin-top: .22rem; color: var(--accent); content: "↗ fișă"; font-family: var(--body); font-size: .65rem; letter-spacing: .06em; }
+.family-person[open] summary::after { content: "↗ fișă"; }
 .family-person summary:hover, .family-person summary:focus-visible, .family-person[open] summary { border-color: var(--accent); color: var(--accent); }
 .family-person summary small { margin-top: .25rem; color: var(--muted); font-family: var(--body); font-size: .77rem; }
 .family-union { color: var(--accent); font-family: var(--display); font-size: 1.4rem; }
@@ -113,7 +113,9 @@
 .family-bio p { margin: 0 0 .45rem; }
 .family-bio p:last-child { margin-bottom: 0; }
 .family-record-status { color: var(--muted); font-size: .88rem; font-style: italic; }
-.family-children-link { width: 50%; height: 1.6rem; margin: 0 auto; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.family-children-link { position: relative; width: 50%; height: 2rem; margin: 0 auto; border: 0; }
+.family-children-link::before { position: absolute; top: 0; bottom: .45rem; left: 50%; border-left: 1px solid var(--accent); content: ""; }
+.family-children-link::after { position: absolute; bottom: -.18rem; left: calc(50% - .35rem); color: var(--accent); content: "↓"; font-size: .9rem; }
 .family-person-centered { width: min(14rem, 100%); margin: 0 auto; }
 .family-collateral { margin-top: 1.5rem; padding-top: .85rem; border-top: 1px dashed var(--rule); }
 .family-collateral > p { margin: 0 0 .7rem; color: var(--muted); font-size: .78rem; text-align: center; }
@@ -121,16 +123,22 @@
 .family-collateral-names .family-person summary { min-height: 2.7rem; }
 .family-sibling-label { margin: .85rem 0 .65rem; color: var(--muted); font-size: .82rem; text-align: center; }
 .family-petrescu-children { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: .6rem; }
+.family-petrescu-children > .family-person, .family-petrescu-children > .family-descendant-group { position: relative; padding-top: .85rem; }
+.family-petrescu-children > .family-person::before, .family-petrescu-children > .family-descendant-group::before { position: absolute; top: 0; left: 50%; height: .62rem; border-left: 1px solid var(--accent); content: ""; }
+.family-petrescu-children > .family-person::after, .family-petrescu-children > .family-descendant-group::after { position: absolute; top: .42rem; left: calc(50% - .35rem); color: var(--accent); content: "↓"; font-size: .8rem; }
 .family-descendant-group { display: grid; align-content: start; gap: .5rem; }
 .family-descendant-person summary { border-style: dashed; font-size: 1rem; }
 .family-descendant-person summary::before { color: var(--accent); content: "↳ "; }
+.family-descendant-record { max-width: 58rem; margin: 1.35rem auto 0; padding: clamp(.9rem, 2.5vw, 1.5rem); border: 1px dashed var(--rule); background: var(--paper); text-align: center; }
+.family-descendant-record > h4, .family-descendant-record > h5 { margin: 0 0 .9rem; font-family: var(--display); font-size: 1.45rem; font-weight: 400; }
+.family-andry-branch { max-width: 42rem; background: var(--card); }
 .family-marriage { position: relative; max-width: 42rem; margin: 1.5rem auto 0; padding: 1rem; border: 1px solid var(--accent); background: var(--paper); text-align: center; }
 .family-marriage > p:first-child { margin: 0 0 .65rem; color: var(--accent); font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
 .family-marriage-line { position: absolute; bottom: 100%; left: 50%; height: 1.5rem; border-left: 1px solid var(--rule); }
 .family-couple-main { gap: 1rem; }
 .family-couple-main .family-person { flex: 1 1 0; }
 .family-document-note { margin: .85rem 0 0 !important; color: var(--muted) !important; font-size: .8rem !important; font-style: italic; }
-.family-children-link-main { width: 50%; height: 1.6rem; border-right: 1px solid var(--rule); border-bottom: 0; border-left: 1px solid var(--rule); }
+.family-children-link-main { width: 50%; height: 2rem; border: 0; }
 .family-sons { display: grid; grid-template-columns: repeat(2, minmax(0, 13rem)); justify-content: center; gap: clamp(1.5rem, 6vw, 5rem); }
 .family-tree-footnote { margin: 1.25rem 0 0; color: var(--muted); font-size: .83rem; font-style: italic; text-align: center; }
 .family-chapters { display: grid; gap: .75rem; margin-top: 1.25rem; }
@@ -139,6 +147,13 @@
 .family-chapter h3 { margin: 0 0 .65rem; font-size: clamp(1.25rem, 2.3vw, 1.65rem); }
 .family-chapter p { max-width: 54rem; }
 .family-material-list { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .9rem; }
+.family-dialog { position: fixed; width: min(620px, calc(100% - 2rem)); max-width: none; max-height: min(82vh, 760px); margin: auto; padding: clamp(1.5rem, 4vw, 2.75rem); overflow: auto; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); box-shadow: 0 1.5rem 5rem rgb(0 0 0 / .28); }
+.family-dialog::backdrop { background: rgb(20 17 14 / .62); backdrop-filter: blur(1px); }
+.family-dialog-close-form { position: absolute; top: .65rem; right: .65rem; }
+.family-dialog-close { width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font: 1.8rem/1 var(--body); cursor: pointer; }
+.family-dialog h3 { margin: 0 2.6rem .9rem 0; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.family-dialog-content { max-width: 44rem; color: var(--muted); }
+.family-dialog-content p { margin: .55rem 0; }
 
 @media (max-width: 700px) {
   .life-map { overflow: visible; }
@@ -155,6 +170,7 @@
   .family-branches { grid-template-columns: 1fr; gap: 1rem; }
   .family-branch { padding: .85rem .65rem; }
   .family-couple { gap: .45rem; }
+  .family-person summary { padding: .55rem .45rem; font-size: 1rem; }
   .family-petrescu-children { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
   .family-person summary { padding: .55rem .45rem; font-size: 1rem; }
   .family-couple-main { gap: .5rem; }
