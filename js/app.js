@@ -21,6 +21,10 @@ const archive = document.querySelector(".archive");
 if (archive) {
   const isWork = archive.dataset.kind === "work";
   const items = ITEMS.filter(i => i.kind === archive.dataset.kind && (!isWork || i.inWorkIndex !== false));
+  if (isWork) {
+    const yearOf = item => Number(item.date?.match(/\d{4}/)?.[0] || Infinity);
+    items.sort((a, b) => yearOf(a) - yearOf(b));
+  }
   archive.innerHTML = items.map(i => `
     <article class="card" id="${i.id}" data-type="${i.type}">
       ${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork && i.image ? "archive-photo" : ""}" src="${i.image || "assets/img/placeholder.svg"}" alt="${i.imageAlt || (i.image ? i.title : `[Imagine: ${i.title}]`)}">${isWork ? `</button>` : ""}
