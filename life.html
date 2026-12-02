@@ -64,91 +64,94 @@
     <section class="family-tree-panel" aria-labelledby="family-tree-title">
       <div class="family-panel-heading">
         <div><p class="family-kicker">Repere documentare</p><h3 id="family-tree-title">Arbore genealogic</h3></div>
-        <p>Selectați un nume pentru a deschide informațiile disponibile. Legăturile care nu au fost confirmate sunt marcate pentru cercetare.</p>
+        <p>Selectați un nume pentru a deschide informațiile disponibile. Legăturile neconfirmate sunt marcate pentru cercetare. <span class="family-arrow-key"><span aria-hidden="true">↓</span> filiație · <span aria-hidden="true">↔</span> căsătorie</span></p>
       </div>
       <div class="family-tree" aria-label="Arborele genealogic al familiilor Teodorescu și Petrescu">
-        <div class="family-branches">
-          <section class="family-branch" aria-labelledby="paternal-branch-title">
-            <h4 id="paternal-branch-title">Ramura paternă · Teodorescu</h4>
-            <div class="family-couple">
-              <details class="family-person"><summary>Paraschiv Teodorescu</summary><div class="family-bio"><p>Avocat; tatăl lui Aurel Teodorescu.</p><p class="family-record-status">Alte informații biografice: de documentat.</p></div></details>
-              <span class="family-union" aria-hidden="true">↔</span>
-              <details class="family-person"><summary>Vera</summary><div class="family-bio"><p>Mama lui Aurel Teodorescu.</p><p class="family-record-status">Numele de familie și alte informații: de documentat.</p></div></details>
-            </div>
-            <div class="family-children-link" aria-hidden="true"></div>
-            <p class="family-sibling-label">Fiul lor</p>
-            <details class="family-person family-person-centered"><summary>Aurel Teodorescu <small>1883–1949</small></summary><div class="family-bio"><p>Avocat, magistrat și primar al Călărașiului; tatăl lui George Teodorescu.</p></div></details>
-          </section>
-          <section class="family-branch" aria-labelledby="maternal-branch-title">
-            <h4 id="maternal-branch-title">Ramura maternă · Petrescu</h4>
-            <div class="family-couple">
-              <details class="family-person"><summary>Atanasie Petrescu <small>n. 1854</small></summary><div class="family-bio"><p>Proprietar în Călărași.</p></div></details>
-              <span class="family-union" aria-hidden="true">↔</span>
-              <details class="family-person"><summary>Ecaterina <small>n. 1862</small></summary><div class="family-bio"><p>Soția lui Atanasie Petrescu.</p></div></details>
-            </div>
-            <div class="family-children-link" aria-hidden="true"></div>
-            <p class="family-sibling-label">Cei patru copii ai lui Atanasie și ai Ecaterinei</p>
-            <div class="family-petrescu-children">
-              <details class="family-person"><summary>Maria Petrescu <small>1887–1948</small></summary><div class="family-bio"><p>S-a căsătorit cu Aurel Teodorescu; au avut doi fii, Paul și George.</p></div></details>
-              <div class="family-descendant-group">
-                <details class="family-person"><summary>Alecsandrina <small>(Didica)</small></summary><div class="family-bio"><p>A avut-o pe Dumitra.</p></div></details>
-                <details class="family-person family-descendant-person"><summary>Dumitra</summary><div class="family-bio"><p>Fiica Alecsandrinei (Didica).</p></div></details>
+        <p class="family-tree-scroll-note">Pe ecrane înguste, arborele poate fi explorat prin glisare laterală.</p>
+        <div class="family-chart-viewport" tabindex="0" aria-label="Arbore genealogic; glisați lateral pentru a explora toate ramurile">
+          <div class="family-chart">
+            <section class="family-root family-root-paternal" aria-label="Bunicii paterni">
+              <p class="family-branch-label">Ramura paternă</p>
+              <div class="family-couple family-couple-compact">
+                <details class="family-person"><summary>Paraschiv Teodorescu</summary><div class="family-bio"><p>Avocat; tatăl lui Aurel Teodorescu.</p><p class="family-record-status">Alte informații biografice: de documentat.</p></div></details>
+                <span class="family-union" aria-hidden="true">↔</span>
+                <details class="family-person"><summary>Vera</summary><div class="family-bio"><p>Mama lui Aurel Teodorescu.</p><p class="family-record-status">Numele de familie și alte informații: de documentat.</p></div></details>
               </div>
-              <div class="family-descendant-group">
-                <details class="family-person"><summary>Virgil</summary><div class="family-bio"><p>S-a căsătorit cu Marcela; au avut-o pe Adina.</p></div></details>
-                <details class="family-person family-descendant-person"><summary>Marcela</summary><div class="family-bio"><p>Soția lui Virgil.</p></div></details>
-                <details class="family-person family-descendant-person"><summary>Adina</summary><div class="family-bio"><p>Fiica lui Virgil și a Marcelei.</p></div></details>
+            </section>
+            <section class="family-root family-root-maternal" aria-label="Bunicii materni">
+              <p class="family-branch-label">Ramura maternă</p>
+              <div class="family-couple family-couple-compact">
+                <details class="family-person"><summary>Atanasie Petrescu <small>n. 1854</small></summary><div class="family-bio"><p>Proprietar în Călărași.</p></div></details>
+                <span class="family-union" aria-hidden="true">↔</span>
+                <details class="family-person"><summary>Ecaterina <small>n. 1862</small></summary><div class="family-bio"><p>Soția lui Atanasie Petrescu.</p></div></details>
               </div>
-              <div class="family-descendant-group">
-                <details class="family-person"><summary>Elena</summary><div class="family-bio"><p>L-a avut pe Nicușor. Numele soțului va fi adăugat ulterior.</p></div></details>
-                <details class="family-person family-descendant-person"><summary>Nicușor</summary><div class="family-bio"><p>Fiul Elenei.</p></div></details>
+            </section>
+
+            <div class="family-root-connector family-root-connector-paternal" aria-hidden="true"></div>
+            <div class="family-root-connector family-root-connector-maternal" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+            <section class="family-generation-person family-generation-aurel">
+              <details class="family-person"><summary>Aurel Teodorescu <small>1883–1949</small></summary><div class="family-bio"><p>Fiul lui Paraschiv Teodorescu și al Verei. Avocat, magistrat și primar al Călărașiului.</p></div></details>
+            </section>
+            <span class="family-generation-union" aria-label="Căsătorit cu">↔</span>
+            <section class="family-generation-person family-generation-maria">
+              <details class="family-person"><summary>Maria Petrescu <small>1887–1948</small></summary><div class="family-bio"><p>Fiica lui Atanasie și a Ecaterinei Petrescu. Soția lui Aurel Teodorescu; actul ei de dotă este un document istoric important.</p></div></details>
+            </section>
+            <section class="family-generation-person family-generation-alecsandrina">
+              <details class="family-person"><summary>Alecsandrina <small>(Didica)</small></summary><div class="family-bio"><p>Fiica lui Atanasie și a Ecaterinei Petrescu; a avut-o pe Dumitra.</p></div></details>
+            </section>
+            <section class="family-generation-person family-generation-virgil">
+              <div class="family-couple family-couple-compact">
+                <details class="family-person"><summary>Virgil</summary><div class="family-bio"><p>Fiul lui Atanasie și al Ecaterinei Petrescu; soțul Marcelei și tatăl Adinei.</p></div></details>
+                <span class="family-union" aria-hidden="true">↔</span>
+                <details class="family-person"><summary>Marcela</summary><div class="family-bio"><p>Soția lui Virgil și mama Adinei.</p></div></details>
               </div>
-            </div>
-          </section>
-        </div>
-        <section class="family-descendant-record" aria-labelledby="dumitra-branch-title">
-          <p class="family-kicker">Ramură de familie</p>
-          <h4 id="dumitra-branch-title">Dumitra și familia lui Grigore Iacob</h4>
-          <div class="family-couple family-couple-main">
-            <details class="family-person"><summary>Dumitra</summary><div class="family-bio"><p>Fiica Alecsandrinei (Didica); s-a căsătorit cu Grigore Iacob.</p></div></details>
-            <span class="family-union" aria-hidden="true">↔</span>
-            <details class="family-person"><summary>Grigore Iacob</summary><div class="family-bio"><p>Soțul Dumitrei.</p></div></details>
+            </section>
+            <section class="family-generation-person family-generation-elena">
+              <details class="family-person"><summary>Elena</summary><div class="family-bio"><p>Fiica lui Atanasie și a Ecaterinei Petrescu; l-a avut pe Nicușor.</p><p class="family-record-status">Numele soțului va fi adăugat după confirmarea documentară.</p></div></details>
+            </section>
+
+            <section class="family-descendant-branch family-branch-teodorescu" aria-label="Ramura familiei Teodorescu">
+              <div class="family-child-arrows family-child-arrows-two" aria-hidden="true"><span></span><span></span></div>
+              <div class="family-branch-children family-two-children">
+                <details class="family-person"><summary>Paul Teodorescu <small>1911–1979</small></summary><div class="family-bio"><p>Unul dintre cei doi fii ai lui Aurel și ai Mariei Teodorescu.</p><p class="family-record-status">Alte informații: de documentat.</p></div></details>
+                <details class="family-person"><summary>George Teodorescu <small>1915–1952</small></summary><div class="family-bio"><p>Sculptor; unul dintre cei doi fii ai lui Aurel și ai Mariei Teodorescu.</p></div></details>
+              </div>
+              <p class="family-document-note">Actul de căsătorie · actul de dotă al Mariei Petrescu · detalii arhivistice de completat</p>
+            </section>
+            <section class="family-descendant-branch family-branch-alecsandrina" aria-label="Descendenții Alecsandrinei">
+              <div class="family-child-arrows family-child-arrows-one family-arrow-to-first" aria-hidden="true"><span></span></div>
+              <div class="family-couple family-couple-compact">
+                <details class="family-person"><summary>Dumitra</summary><div class="family-bio"><p>Fiica Alecsandrinei (Didica); s-a căsătorit cu Grigore Iacob.</p></div></details>
+                <span class="family-union" aria-hidden="true">↔</span>
+                <details class="family-person"><summary>Grigore Iacob</summary><div class="family-bio"><p>Soțul Dumitrei.</p></div></details>
+              </div>
+              <div class="family-child-arrows family-child-arrows-two family-arrows-to-children" aria-hidden="true"><span></span><span></span></div>
+              <div class="family-collateral-children">
+                <div class="family-next-generation">
+                  <div class="family-couple family-couple-compact">
+                    <details class="family-person"><summary>Andry-Lorel <small>1947–2021</small></summary><div class="family-bio"><p>S-a căsătorit cu Margareta (n. 1953); au avut două fiice.</p></div></details>
+                    <span class="family-union" aria-hidden="true">↔</span>
+                    <details class="family-person"><summary>Margareta <small>n. 1953</small></summary><div class="family-bio"><p>Soția lui Andry-Lorel.</p></div></details>
+                  </div>
+                  <div class="family-child-arrows family-child-arrows-two" aria-hidden="true"><span></span><span></span></div>
+                  <div class="family-branch-children family-two-children">
+                    <details class="family-person"><summary>Venera-Roxana <small>n. 1977</small></summary><div class="family-bio"><p>Fiica lui Andry-Lorel și a Margaretei.</p></div></details>
+                    <details class="family-person"><summary>Isabella-Oana <small>n. 1983</small></summary><div class="family-bio"><p>Fiica lui Andry-Lorel și a Margaretei.</p></div></details>
+                  </div>
+                </div>
+                <details class="family-person"><summary>Rodica</summary><div class="family-bio"><p>Fiica Dumitrei și a lui Grigore Iacob.</p></div></details>
+              </div>
+            </section>
+            <section class="family-descendant-branch family-branch-virgil" aria-label="Descendenții lui Virgil">
+              <div class="family-child-arrows family-child-arrows-one" aria-hidden="true"><span></span></div>
+              <details class="family-person"><summary>Adina</summary><div class="family-bio"><p>Fiica lui Virgil și a Marcelei.</p></div></details>
+            </section>
+            <section class="family-descendant-branch family-branch-elena" aria-label="Descendenții Elenei">
+              <div class="family-child-arrows family-child-arrows-one" aria-hidden="true"><span></span></div>
+              <details class="family-person"><summary>Nicușor</summary><div class="family-bio"><p>Fiul Elenei.</p></div></details>
+            </section>
           </div>
-          <div class="family-children-link" aria-hidden="true"></div>
-          <p class="family-sibling-label">Copiii Dumitrei și ai lui Grigore Iacob</p>
-          <div class="family-sons family-iacob-children">
-            <details class="family-person"><summary>Andry-Lorel <small>1947–2021</small></summary><div class="family-bio"><p>S-a căsătorit cu Margareta (n. 1953); au avut două fiice.</p></div></details>
-            <details class="family-person"><summary>Rodica Iacob</summary><div class="family-bio"><p>Fiica Dumitrei și a lui Grigore Iacob.</p></div></details>
-          </div>
-          <div class="family-descendant-record family-andry-branch" aria-labelledby="andry-branch-title">
-            <p class="family-kicker">Generația următoare</p>
-            <h5 id="andry-branch-title">Andry-Lorel și Margareta</h5>
-            <div class="family-couple family-couple-main">
-              <details class="family-person"><summary>Andry-Lorel <small>1947–2021</small></summary><div class="family-bio"><p>Soțul Margaretei și tatăl Venera-Roxanei și al Isabellei-Oanei.</p></div></details>
-              <span class="family-union" aria-hidden="true">↔</span>
-              <details class="family-person"><summary>Margareta <small>n. 1953</small></summary><div class="family-bio"><p>Soția lui Andry-Lorel.</p></div></details>
-            </div>
-            <div class="family-children-link" aria-hidden="true"></div>
-            <div class="family-sons family-iacob-children">
-              <details class="family-person"><summary>Venera-Roxana <small>n. 1977</small></summary><div class="family-bio"><p>Fiica lui Andry-Lorel și a Margaretei.</p></div></details>
-              <details class="family-person"><summary>Isabella-Oana <small>n. 1983</small></summary><div class="family-bio"><p>Fiica lui Andry-Lorel și a Margaretei.</p></div></details>
-            </div>
-          </div>
-        </section>
-        <div class="family-marriage" aria-label="Căsătoria care unește cele două ramuri ale familiei">
-          <span class="family-marriage-line" aria-hidden="true"></span>
-          <p>Căsătoria</p>
-          <div class="family-couple family-couple-main">
-            <details class="family-person"><summary>Aurel Teodorescu <small>1883–1949</small></summary><div class="family-bio"><p>Avocat, magistrat și primar al Călărașiului; tatăl lui George Teodorescu.</p></div></details>
-            <span class="family-union" aria-hidden="true">↔</span>
-            <details class="family-person"><summary>Maria Petrescu <small>1887–1948</small></summary><div class="family-bio"><p>Soția lui Aurel Teodorescu. Actul ei de dotă este un document istoric important pentru reconstituirea căsătoriei și a familiei.</p></div></details>
-          </div>
-          <p class="family-document-note">Actul de căsătorie · actul de dotă al Mariei Petrescu · detalii arhivistice de completat</p>
-        </div>
-        <div class="family-children-link family-children-link-main" aria-hidden="true"></div>
-        <div class="family-sons" aria-label="Fiii lui Aurel și ai Mariei Teodorescu">
-          <details class="family-person"><summary>Paul Teodorescu <small>1911–1979</small></summary><div class="family-bio"><p>Unul dintre cei doi fii ai lui Aurel și ai Mariei Teodorescu.</p><p class="family-record-status">Alte informații: de documentat.</p></div></details>
-          <details class="family-person"><summary>George Teodorescu <small>1915–1952</small></summary><div class="family-bio"><p>Sculptor; unul dintre cei doi fii ai lui Aurel și ai Mariei Teodorescu.</p></div></details>
         </div>
       </div>
       <dialog class="family-dialog" id="family-person-dialog" aria-labelledby="family-dialog-title">
