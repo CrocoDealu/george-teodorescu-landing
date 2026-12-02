@@ -11,7 +11,7 @@ if (strip) {
   const fmt = d => new Date(d).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   strip.insertAdjacentHTML("beforeend", [...ITEMS].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3).map(i => `
     <a class="mini" href="${itemUrl(i)}">
-      <img src="assets/img/placeholder.svg" alt="">
+      <img src="${i.image || "assets/img/placeholder.svg"}" alt="${i.image ? (i.imageAlt || i.title) : ""}">
       <span>${i.title}<time datetime="${i.added}">Adăugat ${fmt(i.added)}</time></span>
     </a>`).join(""));
 }
