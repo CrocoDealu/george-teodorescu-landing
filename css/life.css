@@ -211,11 +211,18 @@
 .family-child-arrows-two span:last-child { left: 75%; }
 .family-arrows-to-children::after { right: 25%; left: 12.5%; }
 .family-arrows-to-children span:first-child { left: 12.5%; }
+.family-arrows-to-collateral::after { right: 25%; left: 25%; }
+.family-arrows-to-collateral span:first-child { left: 25%; }
+.family-arrows-to-collateral span:last-child { left: 75%; }
 .family-descendant-branch .family-person summary { min-height: 2.85rem; padding: .45rem .3rem; font-size: .92rem; }
 .family-descendant-branch .family-person summary small { font-size: .7rem; }
 .family-document-note { margin: .75rem 0 0 !important; color: var(--muted) !important; font-size: .74rem !important; font-style: italic; }
 .family-collateral-children { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
 .family-next-generation { position: relative; margin: 0; padding: 0; border: 0; }
+.family-next-generation > .family-couple { align-items: stretch; flex-direction: column; }
+.family-next-generation > .family-couple .family-person { width: 100%; }
+.family-next-generation > .family-couple .family-union { line-height: 1; }
+.family-next-generation > .family-branch-children { grid-template-columns: minmax(0, 1fr); }
 .family-next-generation .family-sibling-label { margin-top: .55rem; }
 .family-branch-connector { display: none; }
 .family-tree-footnote { margin: 1.25rem 0 0; color: var(--muted); font-size: .83rem; font-style: italic; text-align: center; }
