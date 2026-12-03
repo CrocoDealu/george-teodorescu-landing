@@ -65,7 +65,8 @@ const ITEMS = [
     image: "assets/img/masca-1939.jpg", imageAlt: "Sculptură reprezentând un cap masculin, intitulată Masca.",
     references: [{ label: "Reproducere: Realitatea Ilustrată, 1939 (anul 13, nr. 624–649), 25 aprilie 1939, nr. 640, p. 2." }], people: [] },
   { id: "W-008", added: "2026-12-02", kind: "work", type: "Sculptură", title: "Michelangelo", date: "1942", place: "",
-    image: "assets/img/michelangelo-1942.jpg", imageAlt: "Sculptură Michelangelo, reprezentată în fotografie ca bust.", references: [], people: [] },
+    image: "assets/img/michelangelo-1942.jpg", imageAlt: "Sculptură Michelangelo, reprezentată în fotografie ca bust.",
+    references: [{ label: "Reproducerea și legenda lucrării apar în articolul „George Teodorescu”, p. 2.", url: "archive.html#D-007" }], people: [] },
   { id: "D-001", added: "2026-10-12", kind: "document", type: "Scrisoare", title: "[Scrisoare către un prieten din Paris]", date: "[12 martie 1947]", place: "Paris",
     text: "[Text de completat: două pagini scrise de mână, dintr-o colecție privată.]", people: [] },
   { id: "D-002", added: "2026-01-10", kind: "document", type: "Fotografie", title: "[În atelier]", date: "[cca 1939]", place: "Paris",
@@ -78,4 +79,6 @@ const ITEMS = [
     text: "[Text de completat: Școala de Arte Frumoase.]", people: [] },
   { id: "D-006", added: "2026-11-23", kind: "document", type: "Fotografie", title: "George Teodorescu la 12 ani, alături de mama lui", date: "", place: "",
     text: "", image: "assets/img/george-teodorescu-with-mother.jpg", people: [] },
+  { id: "D-007", added: "2026-12-03", kind: "document", type: "Presă", title: "George Teodorescu", date: "29 aprilie 1971", place: "Tribuna Ialomiței · p. 2",
+    text: "Articol semnat de Marin Giurcă, în rubrica „Cadran cultural – Retrospectivă ialomițeană”. Pagina include și reproducerea sculpturii „Michelangelo” (1942).", people: ["george"] },
 ];

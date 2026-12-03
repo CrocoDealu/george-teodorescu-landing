@@ -135,6 +135,13 @@ a.card:hover { border-color: var(--accent); }
 .about-index { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding: 1rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
 .about-index a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid var(--rule); }
 .about-index a:hover { border-color: var(--accent); }
+.source-quote { max-width: 54rem; margin: 1.7rem 0; padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: #ece7df; }
+.source-quote blockquote { margin: 0; }
+.source-quote blockquote p { margin: 0; font: italic clamp(1.35rem, 2.5vw, 1.85rem)/1.25 var(--display); }
+.source-quote figcaption { margin-top: .65rem; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.source-quote cite { font-style: italic; }
+.source-quote .link { white-space: nowrap; }
+.work-source-quote { margin: 1.8rem auto 2.5rem; }
 
 /* Inner pages */
 .page-head { padding-block: 3.5rem 1.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.5rem; }
@@ -311,6 +318,8 @@ a.card:hover { border-color: var(--accent); }
   .home-feature { grid-template-columns: 1fr; gap: .8rem; margin-block: 2rem; padding: .8rem; }
   .home-feature-image img { max-height: 340px; }
   .home-feature-copy { padding: .8rem .35rem 1rem; }
+  .source-quote { padding: .9rem 1rem; }
+  .source-quote figcaption { font-size: .78rem; }
   .about-index { gap: .5rem 1rem; }
   .circle-episode { grid-template-columns: 1fr; gap: .7rem; padding-bottom: 2.8rem; }
   .circle-episode-meta { display: flex; gap: .8rem; align-items: baseline; border-right: 0; padding: 0 0 0 1.6rem; text-align: left; }
