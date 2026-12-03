@@ -6,7 +6,7 @@
   font-size: clamp(1.45rem, 2.6vw, 2rem);
   font-style: italic;
 }
-.life-overview-placeholder { color: var(--muted); }
+.life-overview { color: var(--muted); }
 
 .life-page { padding-bottom: 3rem; }
 .life-map { margin: 0 0 3rem; overflow-x: auto; padding: .65rem 0 .8rem; }
