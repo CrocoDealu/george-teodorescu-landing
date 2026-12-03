@@ -24,6 +24,14 @@ if (archive) {
   if (isWork) {
     const yearOf = item => Number(item.date?.match(/\d{4}/)?.[0] || Infinity);
     items.sort((a, b) => yearOf(a) - yearOf(b));
+    for (const item of items.filter(work => work.sortBefore)) {
+      const currentIndex = items.indexOf(item);
+      if (currentIndex < 0 || !items.some(work => work.id === item.sortBefore)) continue;
+      items.splice(currentIndex, 1);
+      items.splice(items.findIndex(work => work.id === item.sortBefore), 0, item);
+    }
+    const lastWorks = items.filter(item => item.sortLast);
+    items.splice(0, items.length, ...items.filter(item => !item.sortLast), ...lastWorks);
   }
   archive.innerHTML = items.map(i => `
     <article class="card" id="${i.id}" data-type="${i.type}">
