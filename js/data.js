@@ -61,6 +61,8 @@ const ITEMS = [
   { id: "W-006", added: "2026-12-02", kind: "work", type: "Sculptură", title: "Portret Medi Dinu", date: "", place: "Muzeul Dunării de Jos, Călărași",
     locationLabel: "Colecție", text: "32 × 21 × 21 cm · gips", description: "<p>Dimensiuni: 32 × 21 × 21 cm. Material: gips.</p>",
     image: "assets/img/portret-medi-dinu.jpg", imageAlt: "Portret sculptat al Medi Dinu, în gips.", references: [], people: [] },
+  { id: "W-009", added: "2026-12-03", kind: "work", type: "Sculptură", title: "Trăgătorul la edec", date: "1937", place: "",
+    image: "assets/img/tragatorul-la-edec.webp", imageAlt: "Sculptură intitulată Trăgătorul la edec.", references: [], people: [] },
   { id: "W-007", added: "2026-12-02", kind: "work", type: "Sculptură", title: "Masca", date: "1939", place: "",
     image: "assets/img/masca-1939.jpg", imageAlt: "Sculptură reprezentând un cap masculin, intitulată Masca.",
     references: [{ label: "Reproducere: Realitatea Ilustrată, 1939 (anul 13, nr. 624–649), 25 aprilie 1939, nr. 640, p. 2." }], people: [] },
