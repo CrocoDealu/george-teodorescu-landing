@@ -194,6 +194,8 @@ a.card:hover { border-color: var(--accent); }
 .work-subsection-heading { margin-bottom: 1.5rem; }
 .work-subsection-heading .label { margin: 0 0 .35rem; }
 .work-subsection-heading h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.work-intro { max-width: 54rem; margin-bottom: 1.5rem; }
+.work-intro p { margin: .5rem 0 0; }
 
 /* Exhibition records and awards (work page) */
 .award-section { padding: 2.5rem 0 3rem; border-top: 1px solid var(--rule); }
