@@ -212,10 +212,6 @@ a.card:hover { border-color: var(--accent); }
 .award-document-note p { margin: 0 0 .55rem; font-size: .96rem; line-height: 1.4; }
 .award-document-note p:last-child { margin-bottom: 0; }
 .award-document-note .award-access-note { margin-top: .75rem; color: var(--muted); font-size: .86rem; font-style: italic; }
-.award-provenance { max-width: 58rem; margin-top: 1.5rem; padding: 1rem 0 0; border-top: 1px solid var(--rule); }
-.award-provenance .label { margin: 0 0 .35rem; font-size: .68rem; }
-.award-provenance p:last-child { margin: 0; color: var(--muted); }
-
 /* Work presentation dialog */
 .work-dialog { width: min(1120px, calc(100% - 2rem)); max-width: none; max-height: calc(100vh - 2rem); padding: 0; overflow: hidden; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 1.5rem 5rem rgb(0 0 0 / .28); }
 .work-dialog::backdrop { background: rgb(25 21 17 / .72); }
