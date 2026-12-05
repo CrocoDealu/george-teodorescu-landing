@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/correspondence.css">
 </head>
 <body>
 <div class="wip" role="note">Site în lucru · unele texte și imagini sunt provizorii</div>
@@ -24,7 +25,6 @@
     <nav class="nav" aria-label="Navigare principală">
       <a href="index.html">Acasă</a>
       <a href="life.html">Viață</a>
-      <a href="letters.html">Corespondență</a>
       <a href="work.html">Opere</a>
       <a href="archive.html" aria-current="page">Arhivă</a>
       <a href="circle.html">Oameni</a>
@@ -40,7 +40,47 @@
   <p>Scrisori, fotografii, decupaje din presă și mărturii: documentele care îi urmăresc viața. Fiecare document păstrează numărul de referință.</p>
 </div>
 <div class="wrap">
-  <section>
+  <section class="correspondence" id="corespondenta" aria-labelledby="correspondence-title">
+    <header class="correspondence-heading">
+      <p class="label muted">Dosar epistolar</p>
+      <h2 id="correspondence-title">Corespondență · George Teodorescu și Constantin Brâncuși</h2>
+      <p>Corespondența păstrată între George Teodorescu și Constantin Brâncuși oferă mărturii directe despre legătura dintre cei doi sculptori. Scrisorile vor fi redate integral, cu ortografia și particularitățile limbajului original, alături de datele și sursele documentare cunoscute.</p>
+    </header>
+    <nav class="correspondence-index" aria-label="Cuprinsul corespondenței">
+      <a href="#scrisori-datate">Scrisori datate</a>
+      <a href="#carti-postale">Cărți poștale</a>
+      <a href="#scrisori-fara-data">Scrisori fără dată</a>
+      <a href="#fragmente-familia">Fragmente publicate în <cite>Familia</cite></a>
+      <a href="#surse-epistolare">Surse și ediții</a>
+    </nav>
+    <section class="correspondence-part" id="scrisori-datate" aria-labelledby="dated-letters-heading">
+      <p class="label muted">Documente integrale</p>
+      <h3 id="dated-letters-heading">Scrisori datate</h3>
+      <p>Scrisorile vor fi prezentate în ordine cronologică, cu data, locul expedierii și destinatarul, acolo unde aceste informații sunt consemnate în document.</p>
+    </section>
+    <section class="correspondence-part" id="carti-postale" aria-labelledby="postcards-heading">
+      <p class="label muted">Documente epistolare</p>
+      <h3 id="postcards-heading">Cărți poștale</h3>
+      <p>Cărțile poștale vor fi catalogate distinct de scrisorile integrale și de fragmentele reproduse în publicații.</p>
+    </section>
+    <section class="correspondence-part" id="scrisori-fara-data" aria-labelledby="undated-letters-heading">
+      <p class="label muted">Documente integrale</p>
+      <h3 id="undated-letters-heading">Scrisori fără dată</h3>
+      <p>Documentele nedatate vor fi grupate separat, fără atribuirea unor date presupuse.</p>
+    </section>
+    <section class="correspondence-part correspondence-excerpts" id="fragmente-familia" aria-labelledby="familia-excerpts-heading">
+      <p class="label muted">Texte reproduse în presă</p>
+      <h3 id="familia-excerpts-heading">Fragmente epistolare publicate în <cite>Familia</cite></h3>
+      <p>Fragmentele vor fi redate separat de scrisorile integrale, cu trimitere la articolul și pagina din care au fost reproduse.</p>
+    </section>
+    <section class="correspondence-part correspondence-sources" id="surse-epistolare" aria-labelledby="letter-sources-heading">
+      <p class="label muted">Repere editoriale</p>
+      <h3 id="letter-sources-heading">Surse documentare și ediții consultate</h3>
+      <p>Copiile consultate ale scrisorilor adresate de George Teodorescu lui Constantin Brâncuși provin din Fondul Brâncuși al Bibliothèque Kandinsky de la Centre Pompidou. Pentru fiecare transcriere vor fi indicate sursa documentară și pagina, dacă sunt cunoscute.</p>
+    </section>
+  </section>
+  <section class="archive-materials" aria-labelledby="archive-materials-heading">
+    <h2 id="archive-materials-heading">Alte documente din arhivă</h2>
     <div class="filters" aria-label="Filtrează arhiva"></div>
     <div class="archive" data-kind="document"></div>
   </section>
