@@ -19,6 +19,7 @@ body {
   color: var(--ink);
   font: 18px/1.6 var(--body);
 }
+main p, main li, main figcaption { text-align: justify; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0 0 .5em; }
@@ -201,10 +202,10 @@ a.card:hover { border-color: var(--accent); }
 
 /* Exhibition records and awards (work page) */
 .award-section { padding: 2.5rem 0 3rem; border-top: 1px solid var(--rule); }
-.award-section-heading { max-width: 46rem; margin-bottom: 2rem; }
+.award-section-heading { max-width: none; margin-bottom: 2rem; }
 .award-section-heading .label { margin: 0 0 .45rem; }
 .award-section-heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
-.award-section-heading > p:last-child { margin: .55rem 0 0; color: var(--muted); }
+.award-section-heading > p:last-child { margin: .55rem 0 0; color: var(--muted); font-size: clamp(.76rem, 1.1vw, .95rem); white-space: nowrap; }
 .award-record { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 .award-year { align-self: start; padding-top: .15rem; color: var(--accent-dark); font: 500 2rem/1 var(--display); }
 .award-record-content > .label { margin: .1rem 0 .4rem; }
@@ -333,6 +334,7 @@ a.card:hover { border-color: var(--accent); }
 .site-footer img { width: 150px; height: auto; opacity: .8; mix-blend-mode: multiply; }
 
 @media (max-width: 900px) {
+  .award-section-heading > p:last-child { white-space: normal; }
   .site-header .wrap { flex-direction: column; gap: .8rem; }
   .nav { margin: 0; max-width: 100%; gap: .3rem 1.2rem; flex-wrap: wrap; justify-content: center; }
   .hero, .circle, .split { grid-template-columns: 1fr; }
