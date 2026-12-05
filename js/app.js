@@ -9,7 +9,7 @@ const personLink = id => `<a class="link" href="circle.html#${id}">${person[id].
 const strip = document.querySelector(".strip");
 if (strip) {
   const fmt = d => new Date(d).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  strip.insertAdjacentHTML("beforeend", [...ITEMS].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3).map(i => `
+  strip.insertAdjacentHTML("beforeend", [...ITEMS].filter(i => i.kind !== "work" || i.image).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3).map(i => `
     <a class="mini" href="${itemUrl(i)}">
       <img src="${i.image || "assets/img/placeholder.svg"}" alt="${i.image ? (i.imageAlt || i.title) : ""}">
       <span>${i.title}<time datetime="${i.added}">Adăugat ${fmt(i.added)}</time></span>
@@ -34,10 +34,10 @@ if (archive) {
     items.splice(0, items.length, ...items.filter(item => !item.sortLast), ...lastWorks);
   }
   archive.innerHTML = items.map(i => `
-    <article class="card" id="${i.id}" data-type="${i.type}">
-      ${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork && i.image ? "archive-photo" : ""}" src="${i.image || "assets/img/placeholder.svg"}" alt="${i.imageAlt || (i.image ? i.title : `[Imagine: ${i.title}]`)}">${isWork ? `</button>` : ""}
+    <article class="card${isWork && !i.image ? " work-record-no-image" : ""}" id="${i.id}" data-type="${i.type}">
+      ${i.image ? `${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork ? "archive-photo" : ""}" src="${i.image}" alt="${i.imageAlt || i.title}">${isWork ? `</button>` : ""}` : (!isWork ? `<img class="archive-photo" src="assets/img/placeholder.svg" alt="[Imagine: ${i.title}]">` : "")}
       <div class="card-body">
-        <div class="meta">${[i.type, i.date, i.place].filter(Boolean).join(" · ")} <span class="id">${i.id}</span></div>
+        <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} <span class="id">${i.id}</span></div>
         <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.title}</h2>
         ${i.text ? `<p>${i.text}</p>` : ""}
         ${i.people.length ? `<div class="people">Alături de ${i.people.map(personLink).join(", ")}</div>` : ""}
@@ -64,6 +64,8 @@ if (archive) {
     const dialog = document.querySelector("#work-dialog");
     if (dialog) {
       const modalImage = dialog.querySelector(".work-dialog-image");
+      const modalFigure = dialog.querySelector(".work-dialog-figure");
+      const modalPanel = dialog.querySelector(".work-dialog-panel");
       const modalCaption = dialog.querySelector(".work-dialog-caption");
       const galleryControls = dialog.querySelector(".work-gallery-controls");
       const galleryCount = dialog.querySelector(".work-gallery-count");
@@ -93,20 +95,24 @@ if (archive) {
         const item = items.find(work => work.id === id);
         if (!item) return;
         modalTitle.textContent = item.title;
-        modalMeta.textContent = item.type || "";
+        modalMeta.textContent = [item.type, item.dateStatus].filter(Boolean).join(" · ");
         const knownYear = item.date && !/[\[\]]/.test(item.date);
         modalYear.textContent = knownYear ? item.date : "";
         modalYear.hidden = !knownYear;
         modalLocation.hidden = !item.place;
         modalLocation.innerHTML = item.place ? `<strong>${item.locationLabel || "Loc"}:</strong> ${item.place}` : "";
         modalDescription.innerHTML = item.description || (item.text ? `<p>${item.text}</p>` : "");
-        currentGallery = item.gallery?.length ? item.gallery : [{
+        currentGallery = item.gallery?.length ? item.gallery : (item.image ? [{
           src: item.image || "assets/img/placeholder.svg",
           alt: item.imageAlt || `[Fotografie de completat pentru ${item.title}]`,
           caption: item.imageCredit || "",
-        }];
+        }] : []);
+        modalFigure.hidden = currentGallery.length === 0;
+        modalPanel.classList.toggle("without-image", currentGallery.length === 0);
+        dialog.classList.toggle("without-image", currentGallery.length === 0);
         currentImage = 0;
-        renderGalleryImage();
+        if (currentGallery.length) renderGalleryImage();
+        else { galleryControls.hidden = true; modalCaption.textContent = ""; }
         const references = item.references || [];
         modalReferenceList.innerHTML = references.map(reference => `<li>${reference.url ? `<a class="link" href="${reference.url}" target="_blank" rel="noopener noreferrer">${reference.label || reference.url}</a>` : (reference.label || reference)}</li>`).join("");
         modalReferences.hidden = references.length === 0;

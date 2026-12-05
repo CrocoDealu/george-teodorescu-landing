@@ -178,6 +178,8 @@ a.card:hover { border-color: var(--accent); }
 .archive { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
 .archive .card img.archive-photo { aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1); }
 .archive .card { scroll-margin-top: 2rem; }
+.archive .card.work-record-no-image { border-top: 3px solid var(--accent); }
+.archive .card.work-record-no-image .card-body { padding-top: 1.65rem; }
 .archive .card:target { outline: 2px solid var(--accent); outline-offset: 4px; }
 .archive .meta { font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
 .archive .id { float: right; }
@@ -223,8 +225,10 @@ a.card:hover { border-color: var(--accent); }
 .award-document-note .award-access-note { margin-top: .75rem; color: var(--muted); font-size: .86rem; font-style: italic; }
 /* Work presentation dialog */
 .work-dialog { width: min(1120px, calc(100% - 2rem)); max-width: none; max-height: calc(100vh - 2rem); padding: 0; overflow: hidden; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 1.5rem 5rem rgb(0 0 0 / .28); }
+.work-dialog.without-image { width: min(760px, calc(100% - 2rem)); }
 .work-dialog::backdrop { background: rgb(25 21 17 / .72); }
 .work-dialog-panel { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr); max-height: calc(100vh - 2rem); }
+.work-dialog-panel.without-image { grid-template-columns: minmax(0, 1fr); }
 .work-dialog-close { position: absolute; z-index: 2; top: .75rem; right: .75rem; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font: 1.8rem/1 var(--body); cursor: pointer; }
 .work-dialog-close:hover { border-color: var(--accent); color: var(--accent); }
 .work-dialog-figure { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 420px; max-height: calc(100vh - 2rem); margin: 0; padding: 2.5rem 1.5rem 3rem; background: #e8e2d8; }
