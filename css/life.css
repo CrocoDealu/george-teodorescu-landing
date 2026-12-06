@@ -163,10 +163,10 @@
 .family-dialog-content p { margin: .55rem 0; }
 .family-tree-scroll-note { margin: 1rem 0 0; color: var(--muted); font-size: .82rem; font-style: italic; }
 .family-chart-viewport { margin-top: .75rem; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--accent) var(--card); }
-.family-chart { display: grid; min-width: 76rem; grid-template-columns: minmax(10.5rem, 1fr) .9rem repeat(4, minmax(10.5rem, 1fr)); gap: .75rem .45rem; padding: .5rem .15rem 1rem; }
+.family-chart { display: grid; min-width: 76rem; grid-template-columns: repeat(2, minmax(10.5rem, 1fr)) .9rem repeat(4, minmax(10.5rem, 1fr)); gap: .75rem .45rem; padding: .5rem .15rem 1rem; }
 .family-root { align-self: stretch; min-width: 0; padding: .85rem; border: 1px solid var(--rule); background: var(--paper); text-align: center; }
-.family-root-paternal { grid-column: 1; grid-row: 1; }
-.family-root-maternal { grid-column: 3 / 7; grid-row: 1; }
+.family-root-paternal { grid-column: 1 / 3; grid-row: 1; }
+.family-root-maternal { grid-column: 4 / 8; grid-row: 1; }
 .family-branch-label { margin: 0 0 .65rem; color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .family-root-note { margin: .6rem 0 0; color: var(--muted); font-size: .76rem; }
 .family-couple-compact { gap: .35rem; }
@@ -174,33 +174,39 @@
 .family-couple-compact .family-person summary { min-height: 3.2rem; padding: .45rem .3rem; font-size: .93rem; }
 .family-couple-compact .family-union { flex: 0 0 auto; font-size: 1.1rem; }
 .family-root-connector { position: relative; height: 1.7rem; }
-.family-root-connector-paternal { grid-column: 1; grid-row: 2; }
-.family-root-connector-paternal::before { position: absolute; top: 0; bottom: .28rem; left: 50%; border-left: 1px solid var(--accent); content: ""; }
-.family-root-connector-paternal::after { position: absolute; bottom: -.03rem; left: calc(50% - .28rem); border-top: .36rem solid var(--accent); border-right: .28rem solid transparent; border-left: .28rem solid transparent; content: ""; }
-.family-root-connector-maternal { grid-column: 3 / 7; grid-row: 2; }
+.family-root-connector-paternal { grid-column: 1 / 3; grid-row: 2; }
+.family-root-connector-paternal::before { position: absolute; top: 0; left: 50%; height: .55rem; border-left: 1px solid var(--accent); content: ""; }
+.family-root-connector-paternal::after { position: absolute; top: .55rem; right: 25%; left: 25%; border-top: 1px solid var(--accent); content: ""; }
+.family-root-connector-paternal span { position: absolute; top: .55rem; bottom: .28rem; border-left: 1px solid var(--accent); }
+.family-root-connector-paternal span::after { position: absolute; bottom: -.03rem; left: -.28rem; border-top: .36rem solid var(--accent); border-right: .28rem solid transparent; border-left: .28rem solid transparent; content: ""; }
+.family-root-connector-paternal span:first-child { left: 25%; }
+.family-root-connector-paternal span:last-child { left: 75%; }
+.family-root-connector-maternal { grid-column: 4 / 8; grid-row: 2; }
 .family-root-connector-maternal::before { position: absolute; top: 0; left: 50%; height: .55rem; border-left: 1px solid var(--accent); content: ""; }
 .family-root-connector-maternal::after { position: absolute; top: .55rem; right: 12.5%; left: 12.5%; border-top: 1px solid var(--accent); content: ""; }
 .family-root-connector-maternal span { position: absolute; top: .55rem; bottom: .28rem; border-left: 1px solid var(--accent); }
 .family-root-connector-maternal span::after { position: absolute; bottom: -.03rem; left: -.28rem; border-top: .36rem solid var(--accent); border-right: .28rem solid transparent; border-left: .28rem solid transparent; content: ""; }
 .family-root-connector-maternal span:nth-child(1) { left: 12.5%; }
 .family-root-connector-maternal span:nth-child(2) { left: 37.5%; }
-.family-root-connector-maternal span:nth-child(3) { left: 56.25%; }
+.family-root-connector-maternal span:nth-child(3) { left: 62.5%; }
 .family-root-connector-maternal span:nth-child(4) { left: 87.5%; }
-.family-generation-virgil .family-couple { position: relative; }
-.family-generation-person { position: relative; align-self: start; min-width: 0; grid-row: 3; }
-.family-generation-person .family-person summary { min-height: 4rem; }
+.family-generation-person { position: relative; align-self: stretch; min-width: 0; grid-row: 3; }
+.family-generation-person .family-person summary { box-sizing: border-box; height: 5.25rem; }
 .family-generation-aurel { grid-column: 1; }
-.family-generation-maria { grid-column: 3; }
-.family-generation-alecsandrina { grid-column: 4; }
-.family-generation-virgil { grid-column: 5; }
-.family-generation-elena { grid-column: 6; }
-.family-generation-union { align-self: center; grid-column: 2; grid-row: 3; color: var(--accent); font-family: var(--display); font-size: 1.2rem; text-align: center; }
+.family-generation-maria-sister { grid-column: 2; }
+.family-generation-maria { grid-column: 4; }
+.family-generation-alecsandrina { grid-column: 5; }
+.family-generation-virgil { grid-column: 6; }
+.family-generation-elena { grid-column: 7; }
+.family-generation-union { align-self: center; grid-column: 3; grid-row: 3; color: var(--accent); font-family: var(--display); font-size: 1.2rem; text-align: center; }
+.family-generation-person > .family-person { width: 100%; height: 100%; }
+.family-generation-person .family-bio { box-sizing: border-box; height: 6.5rem; overflow-y: auto; }
 .family-descendant-branch { position: relative; align-self: start; min-width: 0; margin-top: 1.4rem; padding-top: 0; text-align: center; }
 .family-descendant-branch::before { position: absolute; top: -2.15rem; left: 50%; height: 2.15rem; border-left: 1px solid var(--accent); content: ""; }
-.family-branch-teodorescu { grid-column: 1 / 4; grid-row: 4; }
-.family-branch-alecsandrina { grid-column: 4; grid-row: 4; }
-.family-branch-virgil { grid-column: 5; grid-row: 4; }
-.family-branch-elena { grid-column: 6; grid-row: 4; }
+.family-branch-teodorescu { grid-column: 1 / 5; grid-row: 4; }
+.family-branch-alecsandrina { grid-column: 5; grid-row: 4; }
+.family-branch-virgil { grid-column: 6; grid-row: 4; }
+.family-branch-elena { grid-column: 7; grid-row: 4; }
 .family-sibling-label { margin: 0 0 .6rem; color: var(--muted); font-size: .78rem; text-align: center; }
 .family-branch-children { display: grid; align-items: start; gap: .45rem; }
 .family-two-children { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -213,8 +219,9 @@
 .family-child-arrows-two span { position: absolute; top: .5rem; bottom: .28rem; border-left: 1px solid var(--accent); }
 .family-child-arrows-two span:first-child { left: 25%; }
 .family-child-arrows-two span:last-child { left: 75%; }
-.family-arrows-to-children::after { right: 25%; left: 12.5%; }
-.family-arrows-to-children span:first-child { left: 12.5%; }
+.family-arrows-to-children::after { right: 16%; left: 16%; }
+.family-arrows-to-children span:first-child { left: 16%; }
+.family-arrows-to-children span:last-child { left: 84%; }
 .family-arrows-to-collateral::after { right: 25%; left: 25%; }
 .family-arrows-to-collateral span:first-child { left: 25%; }
 .family-arrows-to-collateral span:last-child { left: 75%; }
