@@ -45,19 +45,33 @@ if (archive) {
       </div>
     </article>`).join("");
 
-  const types = [...new Set(items.map(i => i.type))];
+  const types = [...new Set(items.map(i => i.type))].sort((a, b) => {
+    const preferred = ["Fotografii", "Presă"];
+    const ai = preferred.indexOf(a), bi = preferred.indexOf(b);
+    return (ai < 0 ? preferred.length : ai) - (bi < 0 ? preferred.length : bi);
+  });
   const filters = document.querySelector(".filters");
   if (filters) {
-    filters.innerHTML = [["all", "Toate"], ...types.map(t => [t, t])]
-      .map(([f, label], n) => `<button type="button" data-f="${f}" aria-pressed="${n === 0}">${label}</button>`).join("");
+    const requestedType = new URLSearchParams(location.search).get("type");
+    const activeType = types.includes(requestedType) ? requestedType : (types.includes("Fotografii") ? "Fotografii" : types[0]);
+    filters.innerHTML = types
+      .map((type, n) => `<button id="archive-tab-${n}" type="button" role="tab" aria-controls="archive-panel" aria-selected="${type === activeType}" data-f="${type}">${type}</button>`).join("");
+    archive.id = "archive-panel";
+    archive.setAttribute("aria-labelledby", `archive-tab-${types.indexOf(activeType)}`);
+    archive.querySelectorAll(".card").forEach(card => { card.hidden = card.dataset.type !== activeType; });
 
     filters.addEventListener("click", e => {
-      const f = e.target.dataset.f;
+      const tab = e.target.closest("button[data-f]");
+      const f = tab?.dataset.f;
       if (!f) return;
-      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.target));
+      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b === tab));
       archive.querySelectorAll(".card").forEach(c => {
-        c.hidden = !(f === "all" || c.dataset.type === f);
+        c.hidden = c.dataset.type !== f;
       });
+      archive.setAttribute("aria-labelledby", tab.id);
+      const url = new URL(location.href);
+      url.searchParams.set("type", f);
+      history.replaceState(null, "", url);
     });
   }
 
