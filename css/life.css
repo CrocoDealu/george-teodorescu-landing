@@ -163,7 +163,7 @@
 .family-dialog-content p { margin: .55rem 0; }
 .family-tree-scroll-note { margin: 1rem 0 0; color: var(--muted); font-size: .82rem; font-style: italic; }
 .family-chart-viewport { margin-top: .75rem; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--accent) var(--card); }
-.family-chart { display: grid; min-width: 76rem; grid-template-columns: repeat(2, minmax(10.5rem, 1fr)) .9rem repeat(4, minmax(10.5rem, 1fr)); gap: .75rem .45rem; padding: .5rem .15rem 1rem; }
+.family-chart { display: grid; min-width: 68rem; grid-template-columns: repeat(2, minmax(9.5rem, 1fr)) .9rem repeat(4, minmax(9.5rem, 1fr)); gap: .65rem .4rem; padding: .45rem .1rem .85rem; }
 .family-root { align-self: stretch; min-width: 0; padding: .85rem; border: 1px solid var(--rule); background: var(--paper); text-align: center; }
 .family-root-paternal { grid-column: 1 / 3; grid-row: 1; }
 .family-root-maternal { grid-column: 4 / 8; grid-row: 1; }
@@ -191,7 +191,7 @@
 .family-root-connector-maternal span:nth-child(3) { left: 62.5%; }
 .family-root-connector-maternal span:nth-child(4) { left: 87.5%; }
 .family-generation-person { position: relative; align-self: stretch; min-width: 0; grid-row: 3; }
-.family-generation-person .family-person summary { box-sizing: border-box; height: 5.25rem; }
+.family-generation-person .family-person summary { box-sizing: border-box; height: 5.25rem; padding: .45rem .55rem; font-size: 1rem; }
 .family-generation-aurel { grid-column: 1; }
 .family-generation-maria-sister { grid-column: 2; }
 .family-generation-maria { grid-column: 4; }
@@ -200,7 +200,7 @@
 .family-generation-elena { grid-column: 7; }
 .family-generation-union { align-self: center; grid-column: 3; grid-row: 3; color: var(--accent); font-family: var(--display); font-size: 1.2rem; text-align: center; }
 .family-generation-person > .family-person { width: 100%; height: 100%; }
-.family-generation-person .family-bio { box-sizing: border-box; height: 6.5rem; overflow-y: auto; }
+.family-generation-person .family-bio { box-sizing: border-box; height: 5.5rem; overflow-y: auto; }
 .family-descendant-branch { position: relative; align-self: start; min-width: 0; margin-top: 1.4rem; padding-top: 0; text-align: center; }
 .family-descendant-branch::before { position: absolute; top: -2.15rem; left: 50%; height: 2.15rem; border-left: 1px solid var(--accent); content: ""; }
 .family-branch-teodorescu { grid-column: 1 / 5; grid-row: 4; }
@@ -225,7 +225,7 @@
 .family-arrows-to-collateral::after { right: 25%; left: 25%; }
 .family-arrows-to-collateral span:first-child { left: 25%; }
 .family-arrows-to-collateral span:last-child { left: 75%; }
-.family-descendant-branch .family-person summary { min-height: 2.85rem; padding: .45rem .3rem; font-size: .92rem; }
+.family-descendant-branch .family-person summary { box-sizing: border-box; height: 3.8rem; padding: .3rem .25rem; font-size: .86rem; }
 .family-descendant-branch .family-person summary small { font-size: .7rem; }
 .family-document-note { margin: .75rem 0 0 !important; color: var(--muted) !important; font-size: .74rem !important; font-style: italic; }
 .family-collateral-children { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
