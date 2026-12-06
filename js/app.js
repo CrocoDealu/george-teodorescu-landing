@@ -1,7 +1,8 @@
 // Renders Home strip, Work, Archive and Circle from data.js. Each block runs only on its page.
 
 const person = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
-const itemsOf = id => ITEMS.filter(i => i.people.includes(id));
+const publicItems = ITEMS.filter(i => !/\[/.test(i.title || "") && !/completat|de adăugat/i.test(i.text || ""));
+const itemsOf = id => publicItems.filter(i => i.people.includes(id));
 const itemUrl = i => `${i.kind === "work" ? "work" : "archive"}.html#${i.id}`;
 const personLink = id => `<a class="link" href="circle.html#${id}">${person[id].name}</a>`;
 
@@ -9,9 +10,9 @@ const personLink = id => `<a class="link" href="circle.html#${id}">${person[id].
 const strip = document.querySelector(".strip");
 if (strip) {
   const fmt = d => new Date(d).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  strip.insertAdjacentHTML("beforeend", [...ITEMS].filter(i => i.kind !== "work" || i.image).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3).map(i => `
+  strip.insertAdjacentHTML("beforeend", [...publicItems].filter(i => i.kind !== "work" || i.image).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 3).map(i => `
     <a class="mini" href="${itemUrl(i)}">
-      <img src="${i.image || "assets/img/placeholder.svg"}" alt="${i.image ? (i.imageAlt || i.title) : ""}">
+      ${i.image ? `<img src="${i.image}" alt="${i.imageAlt || i.title}">` : ""}
       <span>${i.title}<time datetime="${i.added}">Adăugat ${fmt(i.added)}</time></span>
     </a>`).join(""));
 }
@@ -20,7 +21,7 @@ if (strip) {
 const archive = document.querySelector(".archive");
 if (archive) {
   const isWork = archive.dataset.kind === "work";
-  const items = ITEMS.filter(i => i.kind === archive.dataset.kind && (!isWork || i.inWorkIndex !== false));
+  const items = publicItems.filter(i => i.kind === archive.dataset.kind && (!isWork || i.inWorkIndex !== false));
   if (isWork) {
     const yearOf = item => Number(item.date?.match(/\d{4}/)?.[0] || Infinity);
     items.sort((a, b) => yearOf(a) - yearOf(b));
@@ -35,7 +36,7 @@ if (archive) {
   }
   archive.innerHTML = items.map(i => `
     <article class="card${isWork && !i.image ? " work-record-no-image" : ""}" id="${i.id}" data-type="${i.type}">
-      ${i.image ? `${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork ? "archive-photo" : ""}" src="${i.image}" alt="${i.imageAlt || i.title}">${isWork ? `</button>` : ""}` : (!isWork ? `<img class="archive-photo" src="assets/img/placeholder.svg" alt="[Imagine: ${i.title}]">` : "")}
+      ${i.image ? `${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork ? "archive-photo" : ""}" src="${i.image}" alt="${i.imageAlt || i.title}">${isWork ? `</button>` : ""}` : ""}
       <div class="card-body">
         <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} <span class="id">${i.id}</span></div>
         <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.title}</h2>
@@ -104,7 +105,7 @@ if (archive) {
         modalDescription.innerHTML = item.description || (item.text ? `<p>${item.text}</p>` : "");
         currentGallery = item.gallery?.length ? item.gallery : (item.image ? [{
           src: item.image || "assets/img/placeholder.svg",
-          alt: item.imageAlt || `[Fotografie de completat pentru ${item.title}]`,
+          alt: item.imageAlt || item.title,
           caption: item.imageCredit || "",
         }] : []);
         modalFigure.hidden = currentGallery.length === 0;
@@ -198,7 +199,7 @@ if (svg) {
       ${p.place || p.years ? `<p class="muted">${[p.place, p.years].filter(Boolean).join(" · ")}</p>` : ""}
       ${p.image ? `<figure class="person-portrait"><img src="${p.image}" alt="${p.imageAlt || `Portretul lui ${p.name}`}"><figcaption>${p.imageCredit ? `${p.imageCredit}. ` : ""}Sursa fotografiei: <a class="link" href="${p.source}">${p.sourceLabel}</a></figcaption></figure>` : ""}
       <hr class="rule">
-      <p>${p.relation}</p>
+      ${p.relation ? `<p>${p.relation}</p>` : ""}
       ${items.length ? `<p class="label">Lucrări și documente</p><ul>${items.map(i =>
         `<li><a class="link" href="${itemUrl(i)}">${i.title}</a> <span class="muted">(${i.type}, ${i.date})</span></li>`).join("")}</ul>` : ""}
       ${known.length ? `<p class="label">Legături și cu</p><p>${known.map(personLink).join(", ")}</p>` : ""}`;

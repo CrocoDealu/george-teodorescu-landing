@@ -9,7 +9,7 @@ const PEOPLE = [
   },
   {
     id: "brancusi", name: "Constantin Brâncuși", role: "Sculptor", place: "Paris", years: "1876–1957",
-    relation: "[Text de completat: cum s-au cunoscut și ce legături au avut.]",
+    relation: "",
   },
   ...[
     "Jean Văleanu",
@@ -38,7 +38,7 @@ const PEOPLE = [
     sourceLabel: name === "Oscar Walter Cisek" || name === "Hedda Sterne" ? "Wikipedia" : name === "Natalia Dumitresco" ? "artEXIT" : "",
     imageCredit: name === "Natalia Dumitresco" ? "Foto: Succession Brancusi · © ADAGP, Paris / Artists Rights Society (ARS), New York" : "",
     imageAlt: name === "Natalia Dumitresco" ? "Natalia Dumitresco în atelierul din Impasse Ronsin, Paris, în 1956" : "",
-    relation: name === "Oscar Han" ? "A fost profesorul lui George Teodorescu la disciplina Sculptură-Modelaj, la Academia de Arte Frumoase din București." : name === "Medi Dinu (Margareta Wechsler)" ? "Relația cu George Teodorescu este atestată de corespondența din 1938–1939." : "Detaliile legăturii cu George Teodorescu urmează să fie documentate.",
+    relation: name === "Oscar Han" ? "A fost profesorul lui George Teodorescu la disciplina Sculptură-Modelaj, la Academia de Arte Frumoase din București." : name === "Medi Dinu (Margareta Wechsler)" ? "Relația cu George Teodorescu este atestată de corespondența din 1938–1939." : "",
   })),
 ];
 
@@ -76,13 +76,13 @@ const ITEMS = [
     image: "assets/img/tors-1944.jpg", imageAlt: "Fotografie alb-negru a sculpturii Tors, din piatră.",
     references: [{ label: "Teodor Răducan, „George Teodorescu”, rubrica „Plastică”, Ramuri, 1972, p. 12. Legenda fotografiei: «George Teodorescu: „Tors” (piatră), Călărași, 1944.»" }], people: [] },
   { id: "W-014", added: "2026-12-05", kind: "work", type: "Sculptură", title: "Portretul pictorului T. Papatriandafil", date: "", place: "",
-    dateStatus: "Dată neprecizată", text: "Gips. Lucrarea a fost expusă la Salonul Oficial de pictură și sculptură din 1945.", references: [], people: [] },
+    text: "Gips. Lucrarea a fost expusă la Salonul Oficial de pictură și sculptură din 1945.", references: [], people: [] },
   { id: "W-015", added: "2026-12-05", kind: "work", type: "Sculptură", title: "Hamal", date: "", place: "Colecția Romeo Ionescu", locationLabel: "Colecție",
-    dateStatus: "Dată neprecizată", text: "Gips verde.", references: [{ label: "Romulus Zaharia, Familia, 1970." }], people: [] },
+    text: "Gips verde.", references: [{ label: "Romulus Zaharia, Familia, 1970." }], people: [] },
   { id: "W-016", added: "2026-12-05", kind: "work", type: "Sculptură", title: "Masca (portretul Olghei)", date: "", place: "Colecția Ana Mitrea", locationLabel: "Colecție",
-    dateStatus: "Dată neprecizată", references: [{ label: "Romulus Zaharia, Familia, 1970." }], people: [] },
+    references: [{ label: "Romulus Zaharia, Familia, 1970." }], people: [] },
   { id: "W-017", added: "2026-12-05", kind: "work", type: "Sculptură", title: "Femeie cu coc", date: "", place: "Colecția pictorului Gheorghe Ionescu", locationLabel: "Colecție",
-    dateStatus: "Dată neprecizată", references: [{ label: "Romulus Zaharia, Familia, 1970." }], people: [] },
+    references: [{ label: "Romulus Zaharia, Familia, 1970." }], people: [] },
   { id: "W-011", added: "2026-12-03", kind: "work", type: "Sculptură", title: "Prometeu", date: "", place: "", sortBefore: "W-012",
     image: "assets/img/prometeu-tomis-1967-ajustata.jpg", imageAlt: "Reproducere de epocă a sculpturii Prometeu, cu legenda «Prometeu (pămînt)».", imageCredit: "Prometeu",
     references: [{ label: "Reproducere și legendă în Petru Comarnescu, «În amintirea sculptorului», Tomis, nr. 7, 1967, p. 14: «Prometeu (pămînt)»." }], people: [] },
