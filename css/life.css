@@ -7,6 +7,8 @@
   font-style: italic;
 }
 .life-overview { color: var(--muted); }
+.life-essay-callout { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem; margin-top: 1.5rem !important; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.life-essay-callout .link { font-size: 1.1rem; }
 
 .life-page { padding-bottom: 3rem; }
 .life-map { margin: 0 0 3rem; overflow-x: auto; padding: .65rem 0 .8rem; }
