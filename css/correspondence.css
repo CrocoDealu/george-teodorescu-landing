@@ -9,8 +9,8 @@
 .correspondence-part > .label { margin: 0 0 .35rem; }
 .correspondence-part > p:last-child { margin: .45rem 0 0; color: var(--muted); }
 .letter-recipient { margin: .5rem 0 0; color: var(--muted); font-style: italic; text-align: left; }
-.letter-text { margin: 1.5rem 0 1.25rem; padding: clamp(1rem, 3vw, 1.8rem) clamp(1rem, 3.5vw, 2rem); border: 1px solid #e8dfce; border-left: 2px solid #c9b99f; background-color: #fffdf7; background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgb(143 126 100 / 10%) 100%); background-size: 100% 2.55rem; box-shadow: 0 5px 16px rgb(52 42 27 / 4%); color: #28231d; font: 400 clamp(1.45rem, 2.5vw, 1.8rem)/1.52 "Caveat", "Segoe Print", cursive; }
-.letter-text p { margin: 0 0 1rem; text-align: left; }
+.letter-text { margin: 1.5rem 0 1.25rem; padding: clamp(1rem, 3vw, 1.8rem) clamp(1rem, 3.5vw, 2rem); border: 1px solid #e8dfce; border-left: 2px solid #c9b99f; background-color: #fffdf7; background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgb(143 126 100 / 10%) 100%); background-size: 100% 2.15rem; box-shadow: 0 5px 16px rgb(52 42 27 / 4%); color: #28231d; font: 400 clamp(1.25rem, 2.1vw, 1.55rem)/1.34 "Caveat", "Segoe Print", cursive; }
+.letter-text p { margin: 0 0 .55rem; text-align: left; }
 .letter-text p:last-child { margin-bottom: 0; }
 .letter-record-source { max-width: 52rem; padding-top: .9rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
 .letter-record-source p { margin: 0 0 .4rem; text-align: left; }
@@ -22,5 +22,5 @@
 @media (max-width: 700px) {
   .correspondence { padding: 1.15rem; }
   .correspondence-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .8rem; }
-  .letter-text { line-height: 1.48; }
+  .letter-text { line-height: 1.32; }
 }
