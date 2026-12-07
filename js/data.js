@@ -84,7 +84,7 @@ const ITEMS = [
   { id: "W-011", added: "2026-12-03", kind: "work", type: "Sculptură", title: "Prometeu", date: "", place: "", sortBefore: "W-012",
     image: "assets/img/prometeu-tomis-1967-ajustata.jpg", imageAlt: "Reproducere de epocă a sculpturii Prometeu, cu legenda «Prometeu (pămînt)».", imageCredit: "Prometeu",
     references: [{ label: "Reproducere și legendă în Petru Comarnescu, «În amintirea sculptorului», Tomis, nr. 7, 1967, p. 14: «Prometeu (pămînt)»." }], people: [] },
-  { id: "W-012", added: "2026-12-03", kind: "work", type: "Sculptură", title: "Ultima operă, neterminată", date: "1952", place: "", sortLast: true,
+  { id: "W-012", added: "2026-12-03", kind: "work", type: "Sculptură", title: "Ultima operă, neterminată — Figura de cărturar", date: "1952", place: "", sortLast: true,
     image: "assets/img/ultima-sculptura-tomis-1967-ajustata.jpg", imageAlt: "Reproducere alb-negru a ultimei sculpturi neterminate a lui George Teodorescu.", imageCredit: "Ultima operă, neterminată · 1952",
     references: [{ label: "Legenda reproducerii din Tomis, nr. 7, 1967, p. 12: «Ultima sculptură (neterminată) 1952»." }], people: [] },
   { id: "D-006", added: "2026-11-23", kind: "document", type: "Fotografii", title: "George Teodorescu la 12 ani, alături de mama lui", date: "", place: "",
