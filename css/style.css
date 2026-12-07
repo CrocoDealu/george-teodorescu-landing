@@ -179,6 +179,7 @@ a.card:hover { border-color: var(--accent); }
 .archive { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
 .archive .card[hidden] { display: none; }
 .archive .card img.archive-photo { aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1); }
+.archive .card#W-019 .work-open-image img, .archive .card#W-020 .work-open-image img { aspect-ratio: 10 / 7; object-fit: contain; padding: 8px; background: #ede5d7; filter: none; }
 .archive .card { scroll-margin-top: 2rem; }
 .archive .card.work-record-no-image { border-top: 3px solid var(--accent); }
 .archive .card.work-record-no-image .card-body { padding-top: 1.65rem; }
