@@ -194,8 +194,8 @@
 .family-root-connector-maternal span:nth-child(4) { left: 87.5%; }
 .family-generation-person { position: relative; align-self: stretch; min-width: 0; grid-row: 3; }
 .family-generation-person .family-person summary { box-sizing: border-box; height: 5.25rem; padding: .45rem .55rem; font-size: 1rem; }
-.family-generation-aurel { grid-column: 1; }
-.family-generation-maria-sister { grid-column: 2; }
+.family-generation-aurel { grid-column: 2; }
+.family-generation-maria-sister { grid-column: 1; }
 .family-generation-maria { grid-column: 4; }
 .family-generation-alecsandrina { grid-column: 5; }
 .family-generation-virgil { grid-column: 6; }
