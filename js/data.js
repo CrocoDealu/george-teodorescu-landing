@@ -105,6 +105,8 @@ const ITEMS = [
     text: "", image: "assets/img/george-teodorescu-cu-adina.jpg", imageAlt: "George Teodorescu alături de Adina.", people: [] },
   { id: "D-018", added: "2026-12-06", kind: "document", type: "Fotografii", title: "George Teodorescu și Medi Dinu", date: "", place: "",
     text: "", image: "assets/img/medi-dinu-si-george-teodorescu.jpg", imageAlt: "George Teodorescu și Medi Dinu.", people: [] },
+  { id: "D-031", added: "2026-12-07", kind: "document", type: "Fotografii", title: "George Teodorescu în timpul stagiului militar", date: "", place: "",
+    text: "", image: "assets/img/george-teodorescu-stagiul-militar.jpg", imageAlt: "Portret alb-negru al lui George Teodorescu în uniformă militară.", people: [] },
   { id: "D-019", added: "2026-12-06", kind: "document", type: "Presă", title: "Salonul Oficial de pictură și sculptură: Masca și nudul lui George Teodorescu", date: "7 iunie 1942", place: "Vremea · p. 10",
     text: "În cronica dedicată sculpturii de la Salonul Oficial, Miron R. Paraschivescu remarcă «Masca» și nudul semnat de George Teodorescu, apreciindu-i construcția, expresivitatea și seriozitatea artistică.", people: ["george"] },
   { id: "D-020", added: "2026-12-06", kind: "document", type: "Presă", title: "Un sculptor tânăr la Salonul Oficial", date: "4 mai 1939", place: "Timpul · p. 2",
