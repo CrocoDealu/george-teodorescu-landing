@@ -35,8 +35,9 @@ if (archive) {
     items.splice(0, items.length, ...items.filter(item => !item.sortLast), ...lastWorks);
   }
   archive.innerHTML = items.map(i => `
-    <article class="card${isWork && !i.image ? " work-record-no-image" : ""}" id="${i.id}" data-type="${i.type}">
+    <article class="card${isWork && !i.image ? " work-record-no-image" : ""}${isWork && i.cardCaption ? " has-work-caption" : ""}" id="${i.id}" data-type="${i.type}">
       ${i.image ? `${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork ? "archive-photo" : ""}" src="${i.image}" alt="${i.imageAlt || i.title}">${isWork ? `</button>` : ""}` : ""}
+      ${isWork && i.cardCaption ? `<p class="work-card-caption">${i.cardCaption}</p>` : ""}
       <div class="card-body">
         <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} <span class="id">${i.id}</span></div>
         <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.title}</h2>
@@ -120,7 +121,7 @@ if (archive) {
         currentGallery = item.gallery?.length ? item.gallery : (item.image ? [{
           src: item.image || "assets/img/placeholder.svg",
           alt: item.imageAlt || item.title,
-          caption: item.imageCredit || "",
+          caption: item.cardCaption || item.imageCredit || "",
         }] : []);
         modalFigure.hidden = currentGallery.length === 0;
         modalPanel.classList.toggle("without-image", currentGallery.length === 0);
