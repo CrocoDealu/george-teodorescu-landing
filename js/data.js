@@ -91,6 +91,8 @@ const ITEMS = [
     image: "assets/img/nud-inv-19014-2006.jpg", imageAlt: "Sculptură Nud, inventar 19014.", cardCaption: "74 × 20 × 28 cm · ipsos · inv. 19014 · p. 185", references: [{ label: "Cultură și Civilizație la Dunărea de Jos, XXIII, 2006, p. 185." }], people: [] },
   { id: "W-025", added: "2026-12-10", kind: "work", type: "Sculptură", title: "Tors (inv. 19017)", date: "", place: "",
     image: "assets/img/tors-inv-19017-2006.jpg", imageAlt: "Sculptură Tors în ipsos, inventar 19017.", cardCaption: "63 × 30 × 22 cm · ipsos · inv. 19017 · p. 185", references: [{ label: "Cultură și Civilizație la Dunărea de Jos, XXIII, 2006, p. 185." }], people: [] },
+  { id: "W-026", added: "2026-12-11", kind: "work", type: "Sculptură", title: "Nud, studiu, atelier str. Buzesti nr. 85", date: "", place: "",
+    image: "assets/img/nud-studiu-atelier-buzesti-85.jpg", imageAlt: "Fotografie alb-negru a unei sculpturi nud în atelierul de pe strada Buzesti nr. 85.", people: [] },
   { id: "W-015", added: "2026-12-05", kind: "work", type: "Sculptură", title: "Hamal", date: "", place: "Colecția Romeo Ionescu", locationLabel: "Colecție",
     text: "Gips verde.", references: [{ label: "Romulus Zaharia, Familia, 1970." }], people: [] },
   { id: "W-016", added: "2026-12-05", kind: "work", type: "Sculptură", title: "Masca (portretul Olghei)", date: "", place: "Colecția Ana Mitrea", locationLabel: "Colecție",

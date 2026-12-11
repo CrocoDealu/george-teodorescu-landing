@@ -180,7 +180,7 @@ a.card:hover { border-color: var(--accent); }
 .archive .card[hidden] { display: none; }
 .archive .card img.archive-photo { aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1); }
 .archive .card#W-019 .work-open-image img, .archive .card#W-020 .work-open-image img { aspect-ratio: 10 / 7; object-fit: contain; padding: 8px; background: #ede5d7; filter: none; }
-.archive .card:is(#W-014, #W-021, #W-022, #W-023, #W-024, #W-025) .work-open-image img { aspect-ratio: 3 / 4; object-fit: contain; background: #fff; filter: none; }
+.archive .card:is(#W-014, #W-021, #W-022, #W-023, #W-024, #W-025, #W-026) .work-open-image img { aspect-ratio: 3 / 4; object-fit: contain; background: #fff; filter: none; }
 .archive .card.has-work-caption h2, .archive .card.has-work-caption .work-title { text-align: center; }
 .archive .work-card-caption { margin: .55rem 1rem 0; color: var(--muted); font-size: .82rem; line-height: 1.4; text-align: center; }
 .archive .card { scroll-margin-top: 2rem; }
