@@ -44,14 +44,14 @@ const PEOPLE = [
 // kind: "work" | "document". type drives the filters. added (YYYY-MM-DD) feeds "Recently added" on Home.
 const ITEMS = [
   { id: "W-005", added: "2026-11-29", kind: "work", type: "Sculptură", title: "Fântâna anotimpurilor", date: "1940", place: "Blocul Domnica, Calea Victoriei nr. 101, București",
-    locationLabel: "Amplasament", description: "<p>Realizată în 1940, la comanda arhitectului Jean Văleanu, <em>Fântâna anotimpurilor</em> se află în curtea interioară a Blocului Domnica, de pe Calea Victoriei nr. 101, din București.</p><p>Ansamblul sculptural cuprinde patru reliefuri și poartă monograma GT, mărturie a prezenței lui George Teodorescu în arhitectura Bucureștiului anilor ’40.</p><p>În 1968, revista <em>Contemporanul</em> publica articolul „Salvați «Fântâna anotimpurilor»”, semnalând starea de degradare a lucrării. Păstrată la amplasamentul pentru care a fost concepută, fântâna rămâne una dintre mărturiile importante ale creației sculptorului.</p>",
+    locationLabel: "Amplasament", description: "<p>Realizată în 1940, pe când George Teodorescu era încă student, <em>Fântâna anotimpurilor</em> este cea mai timpurie lucrare monumentală identificată a sculptorului și singura sa operă păstrată in situ, în amplasamentul pentru care a fost concepută.</p><p>Potrivit informațiilor consemnate de Romulus Zaharia și reluate de Andrei Paleolog, lucrarea a fost realizată la comanda arhitectului Jean Văleanu pentru curtea interioară a Blocului Domnica, de pe Calea Victoriei nr. 101, București.</p><p>Ansamblul este alcătuit dintr-un bazin circular și un corp central cu patru reliefuri alegorice reprezentând Primăvara, Vara, Toamna și Iarna. Pe relieful Primăverii se păstrează monograma „GT”, un indiciu material important pentru atribuirea lucrării lui George Teodorescu.</p><p>Documentată fotografic în amplasamentul originar în 2026, fântâna rămâne o mărturie rară a începuturilor creației sculptorului și a întâlnirii dintre sculptură și arhitectura modernistă bucureșteană.</p>",
     image: "assets/img/fantana-anotimpurilor.jpeg", imageAlt: "Vedere de ansamblu a Fântânii anotimpurilor, în curtea Blocului Domnica.",
     gallery: [
       { src: "assets/img/fantana-anotimpurilor.jpeg", alt: "Vedere de ansamblu a Fântânii anotimpurilor, în curtea Blocului Domnica.", caption: "Vedere de ansamblu" },
-      { src: "assets/img/fantana-iarna.jpeg", alt: "Relieful Iarna al Fântânii anotimpurilor.", caption: "Iarna" },
       { src: "assets/img/fantana-primavara.jpeg", alt: "Relieful Primăvara al Fântânii anotimpurilor.", caption: "Primăvara" },
       { src: "assets/img/fantana-vara.jpeg", alt: "Relieful Vara al Fântânii anotimpurilor.", caption: "Vara" },
       { src: "assets/img/fantana-toamna.jpeg", alt: "Relieful Toamna al Fântânii anotimpurilor.", caption: "Toamna" },
+      { src: "assets/img/fantana-iarna.jpeg", alt: "Relieful Iarna al Fântânii anotimpurilor.", caption: "Iarna" },
     ], references: [], people: [] },
   { id: "W-006", added: "2026-12-02", kind: "work", type: "Sculptură", title: "Portret Medi Dinu", date: "", place: "Muzeul Dunării de Jos, Călărași", sortBefore: "W-005",
     locationLabel: "Colecție", text: "32 × 21 × 21 cm · gips", description: "<p>Dimensiuni: 32 × 21 × 21 cm. Material: gips.</p>",
