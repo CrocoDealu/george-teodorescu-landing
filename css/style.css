@@ -41,7 +41,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 .brand img { width: 200px; height: auto; margin: 0 auto -4px; mix-blend-mode: multiply; }
 .brand .name { display: block; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; }
 .brand .years { display: block; font-size: .78rem; letter-spacing: .1em; }
-.nav { display: flex; gap: 1.8rem; margin-left: auto; overflow-x: auto; }
+.nav { display: flex; gap: clamp(.65rem, 1.3vw, 1.25rem); margin-left: auto; overflow-x: auto; }
 .nav a { text-decoration: none; font-size: 1rem; padding: .3rem 0; white-space: nowrap; border-bottom: 1px solid transparent; }
 .nav a:hover { color: var(--accent); }
 .nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
@@ -133,6 +133,12 @@ a.card:hover { border-color: var(--accent); }
 .home-guides { padding-top: .5rem; }
 .home-guides-heading { grid-template-columns: minmax(150px, .7fr) minmax(0, 1.3fr); }
 .home-guides .cards { padding-top: 1.5rem; }
+.card-text { min-height: 260px; background: #ece7df; }
+.card-text .card-body { justify-content: center; }
+.card-text .label { margin: 0 0 .45rem; }
+.home-exhibitions-link { margin: .25rem 0 1.5rem; }
+.family-preview-link { margin: 1.35rem 0 0; }
+.family-page { padding-top: .5rem; }
 .about-index { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding: 1rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
 .about-index a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid var(--rule); }
 .about-index a:hover { border-color: var(--accent); }
