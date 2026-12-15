@@ -123,6 +123,8 @@ const ITEMS = [
     text: "", image: "assets/img/george-teodorescu-cu-adina.jpg", imageAlt: "George Teodorescu alături de Adina.", people: [] },
   { id: "D-018", added: "2026-12-06", kind: "document", type: "Fotografii", title: "George Teodorescu și Medi Dinu", date: "", place: "",
     text: "", image: "assets/img/medi-dinu-si-george-teodorescu.jpg", imageAlt: "George Teodorescu și Medi Dinu.", people: [] },
+  { id: "D-036", added: "2026-12-15", kind: "document", type: "Fotografii", title: "Gigi cu prietenii la Paris", date: "", place: "Paris",
+    text: "", image: "assets/img/george-teodorescu-prieteni-paris.jpg", imageAlt: "George Teodorescu alături de trei persoane, la Paris.", people: [] },
   { id: "D-008", added: "2026-12-06", kind: "document", type: "Fotografii", title: "Portretul lui George Teodorescu", date: "", place: "",
     text: "", image: "assets/img/george-teodorescu.jpg", imageAlt: "Portret fotografic alb-negru al lui George Teodorescu.", people: [] },
   { id: "D-019", added: "2026-12-06", kind: "document", type: "Presă", title: "Salonul Oficial de pictură și sculptură: Masca și nudul lui George Teodorescu", date: "7 iunie 1942", place: "Vremea · p. 10",
