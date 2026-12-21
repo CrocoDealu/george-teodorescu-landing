@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=archive-tabs-20261207">
-<link rel="stylesheet" href="css/correspondence.css?v=letter-1948-compact-20261207">
+<link rel="stylesheet" href="css/correspondence.css?v=archive-rubrics-2">
 </head>
 <body>
 <header class="site-header">
@@ -38,7 +38,13 @@
   <p>Scrisori, fotografii, decupaje din presă și mărturii: documentele care îi urmăresc viața.</p>
 </div>
 <div class="wrap">
-  <section class="correspondence" id="corespondenta" aria-labelledby="correspondence-title">
+  <div class="filters archive-tabs" role="tablist" aria-label="Rubrici din arhivă">
+    <button id="archive-tab-correspondence" type="button" role="tab" aria-controls="archive-panel-correspondence" aria-selected="true" data-archive-tab="correspondence">Corespondență</button>
+    <button id="archive-tab-photos" type="button" role="tab" aria-controls="archive-panel-documents" aria-selected="false" data-archive-tab="Fotografii">Fotografii</button>
+    <button id="archive-tab-press" type="button" role="tab" aria-controls="archive-panel-documents" aria-selected="false" data-archive-tab="Presă">Presă</button>
+    <button id="archive-tab-journal" type="button" role="tab" aria-controls="archive-panel-journal" aria-selected="false" data-archive-tab="jurnal">Jurnal de cercetare</button>
+  </div>
+  <section class="correspondence" id="archive-panel-correspondence" role="tabpanel" aria-labelledby="archive-tab-correspondence">
     <header class="correspondence-heading">
       <p class="label muted">Dosar epistolar</p>
       <h2 id="correspondence-title">Corespondență · George Teodorescu și Paul Teodorescu</h2>
@@ -84,10 +90,20 @@
       </div>
     </section>
   </section>
-  <section class="archive-materials" aria-labelledby="archive-materials-heading">
-    <h2 id="archive-materials-heading">Fotografii și presă</h2>
-    <div class="filters archive-tabs" role="tablist" aria-label="Categorii din arhivă"></div>
-    <div class="archive" data-kind="document" role="tabpanel" aria-live="polite"></div>
+  <div class="archive" id="archive-panel-documents" data-kind="document" role="tabpanel" aria-labelledby="archive-tab-photos" aria-live="polite" hidden></div>
+  <section class="research-journal" id="archive-panel-journal" role="tabpanel" aria-labelledby="archive-tab-journal" hidden>
+    <article class="research-entry" id="journal-lourdes-zapartan" data-type="jurnal">
+      <h2>Un chip care și-a recăpătat numele. Gigi Teodorescu, la Lourdes</h2>
+      <p>Unele fotografii păstrează mai mult decât o imagine. Păstrează chipuri, întâlniri și fragmente de viață despre care, uneori, familia ajunge să știe foarte puțin. Abia după ani de zile, privindu-le din nou, putem începe să le descifrăm.</p>
+      <p>În arhiva familiei Teodorescu se află o fotografie intitulată <strong>„În pelerinaj, la Lourdes”</strong>. Am primit-o de la mătușa mea și am păstrat-o printre documentele care mă ajută să reconstitui viața lui George (Gigi) Teodorescu. În imagine, Gigi apare într-un cărucior, însoțit de un bărbat îmbrăcat în negru. Chipul acestuia mi-a atras atenția, însă identitatea lui a rămas multă vreme necunoscută.</p>
+      <p>În cursul cercetării, am descoperit o fotografie-portret a monseniorului <strong>Vasile Zăpârțan</strong>. Comparând cele două imagini, am recunoscut în bărbatul de la Lourdes chipul preotului român. Astfel, o persoană rămasă multă vreme anonimă în fotografia familiei a primit un nume.</p>
+      <p>Identificarea deschide o nouă pagină în povestea lui Gigi Teodorescu. Cine a fost Vasile Zăpârțan și în ce împrejurări s-au întâlnit cei doi? Cum a ajuns Gigi la Lourdes? A fost vorba despre un pelerinaj organizat pentru comunitatea românească din Paris sau despre o deplasare cu un caracter mai personal?</p>
+      <p>Deocamdată, fotografia oferă câteva repere, dar lasă deschise întrebările esențiale. Datarea ei este estimată în jurul anilor 1951–1952, iar împrejurările în care a fost realizată rămân de stabilit prin documente și mărturii.</p>
+      <p>Am început, așadar, să caut urmele acestei întâlniri în istoria comunității românești din Paris, în documentele Misiunii Greco-Catolice Române și în arhivele Sanctuarului de la Lourdes. O altă direcție o reprezintă mărturiile familiei monseniorului Zăpârțan.</p>
+      <p>Pentru mine, această fotografie are acum o semnificație nouă. Un chip a fost identificat, iar în jurul lui se conturează o întrebare de istorie personală: ce legătură a existat între sculptorul George Teodorescu și preotul Vasile Zăpârțan?</p>
+      <p>Cercetarea continuă.</p>
+      <p class="research-invitation"><em>Orice informație despre această fotografie, despre prezența lui George Teodorescu la Lourdes sau despre relația sa cu monseniorul Vasile Zăpârțan este binevenită.</em></p>
+    </article>
   </section>
 </div>
 </main>
@@ -98,7 +114,7 @@
     <a class="link" href="contact.html">Contact</a>
   </div>
 </footer>
-<script src="js/data.js?v=fotografii-paris-20261215"></script>
-<script src="js/app.js?v=archive-tabs-20261206"></script>
+<script src="js/data.js?v=lourdes-photo-1"></script>
+<script src="js/app.js?v=archive-rubrics-2"></script>
 </body>
 </html>

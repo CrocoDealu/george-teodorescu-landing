@@ -40,40 +40,62 @@ if (archive) {
       ${isWork && i.cardCaption ? `<p class="work-card-caption">${i.cardCaption}</p>` : ""}
       <div class="card-body">
         <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} <span class="id">${i.id}</span></div>
-        <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.title}</h2>
+        <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.caption ? `<em>${i.title}</em>` : i.title}</h2>
         ${i.text ? `<p>${i.text}</p>` : ""}
         ${i.people.length ? `<div class="people">Alături de ${i.people.map(personLink).join(", ")}</div>` : ""}
       </div>
     </article>`).join("");
 
-  const types = [...new Set(items.map(i => i.type))].sort((a, b) => {
-    const preferred = ["Fotografii", "Presă"];
-    const ai = preferred.indexOf(a), bi = preferred.indexOf(b);
-    return (ai < 0 ? preferred.length : ai) - (bi < 0 ? preferred.length : bi);
-  });
-  const filters = document.querySelector(".filters");
-  if (filters) {
+  if (!isWork) {
+    const tabs = [...document.querySelectorAll(".archive-tabs [role=tab]")];
+    const correspondence = document.querySelector("#archive-panel-correspondence");
+    const journal = document.querySelector("#archive-panel-journal");
     const requestedType = new URLSearchParams(location.search).get("type");
-    const activeType = types.includes(requestedType) ? requestedType : (types.includes("Fotografii") ? "Fotografii" : types[0]);
-    filters.innerHTML = types
-      .map((type, n) => `<button id="archive-tab-${n}" type="button" role="tab" aria-controls="archive-panel" aria-selected="${type === activeType}" data-f="${type}">${type}</button>`).join("");
-    archive.id = "archive-panel";
-    archive.setAttribute("aria-labelledby", `archive-tab-${types.indexOf(activeType)}`);
-    archive.querySelectorAll(".card").forEach(card => { card.hidden = card.dataset.type !== activeType; });
+    const hashCard = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const hashType = hashCard?.dataset.type;
+    const initialTab = tabs.find(tab => tab.dataset.archiveTab === hashType)
+      || tabs.find(tab => tab.dataset.archiveTab === requestedType)
+      || tabs[0];
 
-    filters.addEventListener("click", e => {
-      const tab = e.target.closest("button[data-f]");
-      const f = tab?.dataset.f;
-      if (!f) return;
-      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b === tab));
-      archive.querySelectorAll(".card").forEach(c => {
-        c.hidden = c.dataset.type !== f;
+    const showArchiveTab = (tab, updateUrl = false) => {
+      const selectedType = tab.dataset.archiveTab;
+      const showCorrespondence = selectedType === "correspondence";
+      const showJournal = selectedType === "jurnal";
+      tabs.forEach(candidate => candidate.setAttribute("aria-selected", candidate === tab));
+      correspondence.hidden = !showCorrespondence;
+      journal.hidden = !showJournal;
+      archive.hidden = showCorrespondence || showJournal;
+      if (!showCorrespondence && !showJournal) {
+        archive.setAttribute("aria-labelledby", tab.id);
+        archive.querySelectorAll(".card").forEach(card => {
+          card.hidden = card.dataset.type !== selectedType;
+        });
+      }
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (showCorrespondence) url.searchParams.delete("type");
+        else url.searchParams.set("type", selectedType);
+        history.replaceState(null, "", url);
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showArchiveTab(tab, true));
+      tab.addEventListener("keydown", event => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + step + tabs.length) % tabs.length;
+        if (step || event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          showArchiveTab(tabs[nextIndex], true);
+        }
       });
-      archive.setAttribute("aria-labelledby", tab.id);
-      const url = new URL(location.href);
-      url.searchParams.set("type", f);
-      history.replaceState(null, "", url);
     });
+
+    showArchiveTab(initialTab);
+    if (hashCard && !initialTab.dataset.archiveTab.includes("correspondence")) {
+      requestAnimationFrame(() => hashCard.scrollIntoView());
+    }
   }
 
   if (isWork) {
