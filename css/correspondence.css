@@ -4,9 +4,15 @@
 .correspondence-index { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; margin: 1.5rem 0 .4rem; padding: .8rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .correspondence-index a { color: var(--muted); text-decoration: none; }
 .correspondence-index a:hover { color: var(--accent); }
-.correspondence-part { max-width: 58rem; padding: 1.25rem 0 0; border-bottom: 0; scroll-margin-top: 1rem; }
+.correspondence-part { max-width: 58rem; margin-top: .8rem; border: 1px solid #d8cfbf; background: #fffdf7; scroll-margin-top: 1rem; }
+.correspondence-part > summary { padding: .85rem 1rem; cursor: pointer; color: var(--ink); background: #f5f0e5; font: 500 1.1rem/1.3 "EB Garamond", Georgia, serif; list-style: none; }
+.correspondence-part > summary::-webkit-details-marker { display: none; }
+.correspondence-part > summary::after { content: "+"; float: right; margin-left: .75rem; color: var(--muted); }
+.correspondence-part[open] > summary { border-bottom: 1px solid #d8cfbf; }
+.correspondence-part[open] > summary::after { content: "−"; }
+.correspondence-entry-body { padding: 1rem; }
 .correspondence-part h3 { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2rem); }
-.correspondence-part > .label { margin: 0 0 .35rem; }
+.correspondence-entry-body > .label { margin: 0 0 .35rem; }
 .correspondence-part > p:last-child { margin: .45rem 0 0; color: var(--muted); }
 .letter-recipient { margin: .5rem 0 0; color: var(--muted); font-style: italic; text-align: left; }
 .letter-text { margin: 1.5rem 0 1.25rem; padding: clamp(1rem, 3vw, 1.8rem) clamp(1rem, 3.5vw, 2rem); border: 1px solid #e8dfce; border-left: 2px solid #c9b99f; background-color: #fffdf7; background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgb(143 126 100 / 10%) 100%); background-size: 100% 2.15rem; box-shadow: 0 5px 16px rgb(52 42 27 / 4%); color: #28231d; font: 400 clamp(1.25rem, 2.1vw, 1.55rem)/1.34 "Caveat", "Segoe Print", cursive; }
@@ -34,6 +40,7 @@
 .research-entry .research-invitation { margin-top: 1.4rem; padding: 1rem 1.2rem; border-left: 2px solid #c9b99f; background: #faf7ee; }
 @media (max-width: 700px) {
   .correspondence { padding: 1.15rem; }
+  .correspondence-entry-body { padding: .85rem; }
   .correspondence-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .8rem; }
   .letter-text { line-height: 1.32; }
   .archive-tabs { gap: .3rem; }
