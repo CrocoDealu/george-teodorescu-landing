@@ -21,16 +21,23 @@
 .archive-tabs button { min-height: 3.25rem; padding: .65rem .55rem; font-size: clamp(.85rem, 1.7vw, 1rem); letter-spacing: .04em; line-height: 1.2; text-align: center; text-transform: none; }
 .archive[hidden] { display: none; }
 .research-journal { max-width: 62rem; }
-.research-entry { max-width: 54rem; }
-.research-entry h2 { margin: 0 0 1.2rem; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.research-entry { max-width: 54rem; border: 1px solid #d8cfbf; background: #faf7ee; box-shadow: 0 12px 32px rgb(52 42 27 / 5%); }
+.research-entry summary { padding: 1.1rem 1.3rem; cursor: pointer; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.25; list-style: none; }
+.research-entry summary::-webkit-details-marker { display: none; }
+.research-entry summary::after { content: "+"; float: right; margin-left: .75rem; color: var(--muted); }
+.research-entry[open] summary::after { content: "−"; }
+.research-entry-body { padding: 0 1.3rem 1.3rem; }
+.research-photo { width: min(100%, 520px); margin: 0 0 1.2rem; }
+.research-photo img { width: 100%; height: auto; display: block; filter: none; }
+.research-photo figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .research-entry p { margin: 0 0 1rem; text-align: left; }
 .research-entry .research-invitation { margin-top: 1.4rem; padding: 1rem 1.2rem; border-left: 2px solid #c9b99f; background: #faf7ee; }
 @media (max-width: 700px) {
   .correspondence { padding: 1.15rem; }
   .correspondence-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .8rem; }
   .letter-text { line-height: 1.32; }
-  .archive-tabs { gap: .4rem; }
   .archive-tabs { gap: .3rem; }
   .archive-tabs button { padding: .6rem .2rem; font-size: .72rem; letter-spacing: 0; }
-  .research-entry h2 { font-size: 1.6rem; }
+  .research-entry summary { padding: .9rem 1rem; }
+  .research-entry-body { padding: 0 1rem 1rem; }
 }

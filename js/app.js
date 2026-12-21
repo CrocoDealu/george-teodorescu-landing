@@ -39,8 +39,8 @@ if (archive) {
       ${i.image ? `${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}<img class="${!isWork ? "archive-photo" : ""}" src="${i.image}" alt="${i.imageAlt || i.title}">${isWork ? `</button>` : ""}` : ""}
       ${isWork && i.cardCaption ? `<p class="work-card-caption">${i.cardCaption}</p>` : ""}
       <div class="card-body">
-        <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} <span class="id">${i.id}</span></div>
-        <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.caption ? `<em>${i.title}</em>` : i.title}</h2>
+        <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} ${i.type === "Fotografii" ? "" : `<span class="id">${i.id}</span>`}</div>
+        <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.title}</h2>
         ${i.text ? `<p>${i.text}</p>` : ""}
         ${i.people.length ? `<div class="people">Alături de ${i.people.map(personLink).join(", ")}</div>` : ""}
       </div>
