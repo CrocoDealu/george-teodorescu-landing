@@ -28,10 +28,12 @@
 .archive[hidden] { display: none; }
 .research-journal { max-width: 62rem; }
 .research-entry { max-width: 54rem; border: 1px solid #d8cfbf; background: #faf7ee; box-shadow: 0 12px 32px rgb(52 42 27 / 5%); }
-.research-entry summary { padding: 1.1rem 1.3rem; cursor: pointer; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.25; list-style: none; }
+.research-entry summary { position: relative; padding: 1.1rem 2.8rem 1.1rem 1.3rem; cursor: pointer; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.25; list-style: none; }
 .research-entry summary::-webkit-details-marker { display: none; }
-.research-entry summary::after { content: "+"; float: right; margin-left: .75rem; color: var(--muted); }
+.research-entry summary::after { position: absolute; top: 50%; right: 1.3rem; content: "+"; color: var(--muted); transform: translateY(-50%); }
 .research-entry[open] summary::after { content: "−"; }
+.research-entry-title { display: block; }
+.research-entry-date { display: block; margin-top: .3rem; color: var(--muted); font-size: .82rem; }
 .research-entry-body { padding: 0 1.3rem 1.3rem; }
 .research-photo { width: min(100%, 520px); margin: 0 0 1.2rem; }
 .research-photo img { width: 100%; height: auto; display: block; filter: none; }
