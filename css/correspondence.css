@@ -52,3 +52,19 @@
   .research-entry summary { padding: .9rem 1rem; }
   .research-entry-body { padding: 0 1rem 1rem; }
 }
+
+.correspondence-overview { margin-bottom: 3rem; }
+.correspondence-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.25rem; }
+.correspondence-category-link { display: flex; min-height: 7rem; flex-direction: column; justify-content: center; gap: .45rem; padding: 1.05rem 1.2rem; border: 1px solid #d8cfbf; background: #fffdf7; color: var(--ink); text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
+.correspondence-category-link:hover, .correspondence-category-link:focus-visible { border-color: #b7a88f; background: #f5f0e5; }
+.correspondence-category-title { font: 500 clamp(1.15rem, 2.2vw, 1.45rem)/1.2 "EB Garamond", Georgia, serif; }
+.correspondence-category-description { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.correspondence-page-head { padding-bottom: 1.2rem; }
+.correspondence-back { display: inline-block; margin-top: .5rem; color: var(--muted); text-decoration: none; }
+.correspondence-back:hover { color: var(--accent); }
+.correspondence-category { margin-top: 0; }
+.correspondence-empty { margin: 0; color: var(--muted); }
+@media (max-width: 700px) {
+  .correspondence-categories { grid-template-columns: 1fr; gap: .6rem; }
+  .correspondence-category-link { min-height: auto; padding: .9rem 1rem; }
+}
