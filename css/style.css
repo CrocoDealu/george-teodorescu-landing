@@ -161,6 +161,8 @@ a.card:hover { border-color: var(--accent); }
 .thought-quote figcaption { margin-top: 1rem; color: var(--muted); font: 500 .72rem/1.45 "Lato", Arial, sans-serif; letter-spacing: .12em; }
 
 @media (max-width: 600px) {
+  .opera-choices { grid-template-columns: 1fr; }
+  .opera-choice { min-height: 6rem; }
   .thought-quote { padding-block: 1.2rem 1.35rem; }
   .thought-quote blockquote p { font-size: clamp(1.55rem, 7vw, 2rem); }
 }
@@ -220,6 +222,10 @@ a.card:hover { border-color: var(--accent); }
 .work-subnav a { padding: .65rem 0 .75rem; border-bottom: 2px solid transparent; color: var(--muted); font-size: .82rem; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
 .work-subnav a[aria-current="page"], .work-subnav a:hover, .work-subnav a:focus-visible { color: var(--accent-dark); border-bottom-color: var(--accent); }
 .work-subsection { scroll-margin-top: 1.5rem; padding-bottom: 3rem; }
+.opera-landing { min-height: 52vh; display: grid; align-items: center; padding: 2rem 1rem; }
+.opera-choices { width: min(100%, 58rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin: 0 auto; }
+.opera-choice { min-height: 9rem; display: flex; align-items: center; justify-content: center; padding: 1.5rem; border: 1px solid var(--rule); color: var(--ink); font: 500 clamp(1.45rem, 2.8vw, 2.15rem)/1.15 var(--display); text-align: center; text-decoration: none; transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.opera-choice:hover, .opera-choice:focus-visible { border-color: var(--accent); color: var(--accent-dark); background: #f2eee8; }
 .work-subsection-heading { margin-bottom: 1.5rem; }
 .work-subsection-heading .label { margin: 0 0 .35rem; }
 .work-subsection-heading h2 { font-size: clamp(2rem, 4vw, 3rem); }
