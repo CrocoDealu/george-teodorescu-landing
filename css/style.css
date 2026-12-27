@@ -139,11 +139,9 @@ a.card:hover { border-color: var(--accent); }
 .home-exhibitions-link { margin: .25rem 0 1.5rem; }
 .family-preview-link { margin: 1.35rem 0 0; }
 .family-page { padding-top: .5rem; }
-.about-index { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding: 1rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
-.about-index a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid var(--rule); }
-.about-index a:hover { border-color: var(--accent); }
-.about-index .about-contact-cta { margin-left: auto; color: var(--paper); border: 0; }
-.about-index .about-contact-cta:hover { color: var(--paper); background: var(--accent-dark); }
+.about-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; padding: 1rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+.about-index a { min-height: 3.4rem; display: flex; align-items: center; justify-content: center; padding: .6rem .8rem; border: 1px solid var(--rule); color: var(--accent-dark); font-size: .85rem; line-height: 1.25; text-align: center; text-decoration: none; }
+.about-index a[aria-current="page"], .about-index a:hover, .about-index a:focus-visible { border-color: var(--accent); background: #f2eee8; }
 .source-quote { max-width: 54rem; margin: 1.7rem 0; padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: #ece7df; }
 .source-quote blockquote { margin: 0; }
 .source-quote blockquote p { margin: 0; font: italic clamp(1.35rem, 2.5vw, 1.85rem)/1.25 var(--display); }
@@ -373,6 +371,7 @@ a.card:hover { border-color: var(--accent); }
 .site-footer img { width: 150px; height: auto; opacity: .8; mix-blend-mode: multiply; }
 
 @media (max-width: 900px) {
+  .about-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .award-section-heading > p:last-child { white-space: normal; }
   .site-header .wrap { flex-direction: column; gap: .8rem; }
   .nav { margin: 0; max-width: 100%; gap: .3rem 1.2rem; flex-wrap: wrap; justify-content: center; }
@@ -399,8 +398,7 @@ a.card:hover { border-color: var(--accent); }
   .home-feature-copy { padding: .8rem .35rem 1rem; }
   .source-quote { padding: .9rem 1rem; }
   .source-quote figcaption { font-size: .78rem; }
-  .about-index { gap: .5rem 1rem; }
-  .about-index .about-contact-cta { margin-left: 0; }
+  .about-index { grid-template-columns: 1fr; }
   .circle-episode { grid-template-columns: 1fr; gap: .7rem; padding-bottom: 2.8rem; }
   .circle-episode-meta { display: flex; gap: .8rem; align-items: baseline; border-right: 0; padding: 0 0 0 1.6rem; text-align: left; }
   .circle-episode-meta span { display: inline; }
