@@ -218,7 +218,7 @@ a.card:hover { border-color: var(--accent); }
 .work-title:hover { color: var(--accent); }
 .work-subnav { display: flex; gap: clamp(1.25rem, 4vw, 3rem); margin-block: 1.5rem 2.5rem; border-bottom: 1px solid var(--rule); }
 .work-subnav a { padding: .65rem 0 .75rem; border-bottom: 2px solid transparent; color: var(--muted); font-size: .82rem; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
-.work-subnav a:first-child, .work-subnav a:hover, .work-subnav a:focus-visible { color: var(--accent-dark); border-bottom-color: var(--accent); }
+.work-subnav a[aria-current="page"], .work-subnav a:hover, .work-subnav a:focus-visible { color: var(--accent-dark); border-bottom-color: var(--accent); }
 .work-subsection { scroll-margin-top: 1.5rem; padding-bottom: 3rem; }
 .work-subsection-heading { margin-bottom: 1.5rem; }
 .work-subsection-heading .label { margin: 0 0 .35rem; }
