@@ -142,6 +142,8 @@ a.card:hover { border-color: var(--accent); }
 .about-index { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding: 1rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
 .about-index a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid var(--rule); }
 .about-index a:hover { border-color: var(--accent); }
+.about-index .about-contact-cta { margin-left: auto; color: var(--paper); border: 0; }
+.about-index .about-contact-cta:hover { color: var(--paper); background: var(--accent-dark); }
 .source-quote { max-width: 54rem; margin: 1.7rem 0; padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: #ece7df; }
 .source-quote blockquote { margin: 0; }
 .source-quote blockquote p { margin: 0; font: italic clamp(1.35rem, 2.5vw, 1.85rem)/1.25 var(--display); }
@@ -332,12 +334,19 @@ a.card:hover { border-color: var(--accent); }
 .about-copy { padding-bottom: 4rem; }
 .about-copy .prose { max-width: 52em; margin: 0 auto; }
 .about-copy .prose p { margin: 0 0 .7em; font-size: 1.2rem; text-align: justify; }
+.about-section + .about-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.about-section h2 { margin-bottom: 1rem; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.about-section > p:last-child { margin-bottom: 0; }
 
 /* About, Contact */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
 .facts { margin: 0; }
 .facts dt { margin-top: 1.2rem; }
 .facts dd { margin: 0; font-size: 1.2rem; }
+.contact-person + .contact-person { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.contact-person dt { margin: 0 0 .35rem; }
+.contact-person dd { display: flex; flex-wrap: wrap; gap: .2rem .75rem; align-items: baseline; margin: .15rem 0 0; font-size: 1.08rem; }
+.contact-method { min-width: 4.1rem; color: var(--muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--rule); padding-block: 2rem; font-size: .9rem; color: var(--muted); }
@@ -372,6 +381,7 @@ a.card:hover { border-color: var(--accent); }
   .source-quote { padding: .9rem 1rem; }
   .source-quote figcaption { font-size: .78rem; }
   .about-index { gap: .5rem 1rem; }
+  .about-index .about-contact-cta { margin-left: 0; }
   .circle-episode { grid-template-columns: 1fr; gap: .7rem; padding-bottom: 2.8rem; }
   .circle-episode-meta { display: flex; gap: .8rem; align-items: baseline; border-right: 0; padding: 0 0 0 1.6rem; text-align: left; }
   .circle-episode-meta span { display: inline; }
