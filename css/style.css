@@ -152,6 +152,19 @@ a.card:hover { border-color: var(--accent); }
 .source-quote .link { white-space: nowrap; }
 .work-source-quote { margin: 1.8rem auto 2.5rem; }
 
+/* Documentary quotation page */
+.thoughts-list { max-width: 54rem; padding-bottom: 3rem; }
+.thought-quote { margin: 0; padding: 1.5rem 0 1.7rem; }
+.thought-quote + .thought-quote { border-top: 1px solid var(--rule); }
+.thought-quote blockquote { margin: 0; }
+.thought-quote blockquote p { max-width: 25em; margin: 0; color: var(--ink); font: italic clamp(1.7rem, 3.2vw, 2.65rem)/1.2 "Cormorant Garamond", Georgia, serif; }
+.thought-quote figcaption { margin-top: 1rem; color: var(--muted); font: 500 .72rem/1.45 "Lato", Arial, sans-serif; letter-spacing: .12em; }
+
+@media (max-width: 600px) {
+  .thought-quote { padding-block: 1.2rem 1.35rem; }
+  .thought-quote blockquote p { font-size: clamp(1.55rem, 7vw, 2rem); }
+}
+
 /* Inner pages */
 .page-head { padding-block: 3.5rem 1.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.5rem; }
 .page-head h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0; }
