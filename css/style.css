@@ -349,6 +349,10 @@ a.card:hover { border-color: var(--accent); }
 .circle-record .label { margin-bottom: .35rem; font-size: .7rem; }
 .circle-record h3 { margin-bottom: .45rem; font-size: 1.6rem; }
 .circle-record p:last-child { margin-bottom: 0; }
+.circle-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
+.circle-gallery .circle-record h2 { margin: .35rem 0 .7rem; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.circle-gallery .circle-record figure img { object-position: center; filter: none; }
+.circle-gallery .circle-record { min-width: 0; }
 .about-copy { padding-bottom: 4rem; }
 .about-copy .prose { max-width: 52em; margin: 0 auto; }
 .about-copy .prose p { margin: 0 0 .7em; font-size: 1.2rem; text-align: justify; }
