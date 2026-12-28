@@ -64,6 +64,7 @@
 .correspondence-back:hover { color: var(--accent); }
 .correspondence-category { margin-top: 0; }
 .correspondence-empty { margin: 0; color: var(--muted); }
+.archive-page-head { padding-block: 1.6rem .8rem; margin-bottom: .85rem; }
 @media (max-width: 700px) {
   .correspondence-categories { grid-template-columns: 1fr; gap: .6rem; }
   .correspondence-category-link { min-height: auto; padding: .9rem 1rem; }
