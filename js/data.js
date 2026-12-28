@@ -30,9 +30,9 @@ const PEOPLE = [
   ].map((name, n) => ({
     id: `circle-${n + 1}`,
     name,
-    role: name === "Dinu-Alexandre Grigoresco" ? "Pictor" : name === "Oscar Han" ? "Sculptor" : name === "Natalia Dumitresco" || name === "Medi Dinu (Margareta Wechsler)" ? "Pictoriță" : "",
+    role: name === "Tache Papatriandafil" ? "Pictor" : name === "Dinu-Alexandre Grigoresco" ? "Pictor" : name === "Oscar Han" ? "Sculptor" : name === "Natalia Dumitresco" || name === "Medi Dinu (Margareta Wechsler)" ? "Pictoriță" : "",
     place: "",
-    years: name === "Dr. Atanasie Pascu" ? "13 aprilie 1913 – 29 martie 1995" : name === "Dinu-Alexandre Grigoresco" ? "1 noiembrie 1914 – 11 octombrie 2001" : name === "Oscar Han" ? "3 decembrie 1891 – 14 februarie 1976" : name === "Oscar Walter Cisek" ? "6 decembrie 1897 – 30 mai 1966" : name === "Natalia Dumitresco" ? "20 decembrie 1915 – 3 iulie 1997" : name === "Hedda Sterne" ? "4 august 1910 – 8 aprilie 2011" : name === "Medi Dinu (Margareta Wechsler)" ? "22 decembrie 1908 – 18 iulie 2016" : "",
+    years: name === "Tache Papatriandafil" ? "1903–1951" : name === "Dr. Atanasie Pascu" ? "13 aprilie 1913 – 29 martie 1995" : name === "Dinu-Alexandre Grigoresco" ? "1 noiembrie 1914 – 11 octombrie 2001" : name === "Oscar Han" ? "3 decembrie 1891 – 14 februarie 1976" : name === "Oscar Walter Cisek" ? "6 decembrie 1897 – 30 mai 1966" : name === "Natalia Dumitresco" ? "20 decembrie 1915 – 3 iulie 1997" : name === "Hedda Sterne" ? "4 august 1910 – 8 aprilie 2011" : name === "Medi Dinu (Margareta Wechsler)" ? "22 decembrie 1908 – 18 iulie 2016" : "",
     image: name === "Oscar Walter Cisek" ? "assets/img/oscar-walter-cisek.jpg" : name === "Natalia Dumitresco" ? "assets/img/natalia-dumitresco-atelier-1956.jpg" : name === "Hedda Sterne" ? "assets/img/hedda-sterne.jpg" : "",
     source: name === "Oscar Walter Cisek" ? "https://en.wikipedia.org/wiki/Oscar_Walter_Cisek" : name === "Natalia Dumitresco" ? "https://artexit.ro/natalia-dumitresco/" : name === "Hedda Sterne" ? "https://en.wikipedia.org/wiki/Hedda_Sterne" : "",
     sourceLabel: name === "Oscar Walter Cisek" || name === "Hedda Sterne" ? "Wikipedia" : name === "Natalia Dumitresco" ? "artEXIT" : "",
