@@ -54,7 +54,7 @@
 }
 
 .correspondence-overview { margin-bottom: 3rem; }
-.correspondence-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.25rem; }
+.correspondence-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .25rem; }
 .correspondence-category-link { display: flex; min-height: 7rem; flex-direction: column; justify-content: center; gap: .45rem; padding: 1.05rem 1.2rem; border: 1px solid #d8cfbf; background: #fffdf7; color: var(--ink); text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
 .correspondence-category-link:hover, .correspondence-category-link:focus-visible { border-color: #b7a88f; background: #f5f0e5; }
 .correspondence-category-title { font: 500 clamp(1.15rem, 2.2vw, 1.45rem)/1.2 "EB Garamond", Georgia, serif; }
