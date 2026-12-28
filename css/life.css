@@ -95,7 +95,7 @@
 .family-section { margin: 0 0 2.5rem; scroll-margin-top: 1.5rem; }
 .family-heading { max-width: 58rem; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--rule); background: var(--card); }
 .family-kicker { margin: 0 0 .45rem; color: var(--accent); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
-.family-heading h2 { max-width: 24em; margin: 0; font-size: clamp(1.8rem, 4vw, 3.1rem); letter-spacing: .035em; }
+.family-heading h2 { max-width: none; margin: 0; font-size: clamp(1rem, 3.8vw, 2.4rem); letter-spacing: .02em; white-space: nowrap; }
 .family-subtitle { margin: .65rem 0 0; font-family: var(--display); font-size: clamp(1.2rem, 2.4vw, 1.65rem); font-style: italic; }
 .family-intro { max-width: 43rem; margin: 1.1rem 0 0; color: var(--muted); }
 .family-tree-panel { margin-top: 1.25rem; padding: clamp(1.25rem, 3.4vw, 2.5rem); border: 1px solid var(--rule); background: var(--card); }
@@ -241,6 +241,7 @@
 .family-tree-footnote { margin: 1.25rem 0 0; color: var(--muted); font-size: .83rem; font-style: italic; text-align: center; }
 
 @media (max-width: 700px) {
+  .family-heading h2 { font-size: clamp(.85rem, 3.8vw, 1.3rem); }
   .life-map { overflow: visible; }
   .life-map ol { display: block; padding-left: 6px; }
   .life-map ol::before { top: .7rem; right: auto; bottom: .7rem; left: 4px; border-top: 0; border-left: 1px solid var(--rule); }
