@@ -353,6 +353,14 @@ a.card:hover { border-color: var(--accent); }
 .circle-gallery .circle-record h2 { margin: .35rem 0 .7rem; font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .circle-gallery .circle-record figure img { object-position: center; filter: none; }
 .circle-gallery .circle-record { min-width: 0; }
+.brancusi-page { max-width: 60rem; padding-bottom: 4rem; }
+.brancusi-portrait { margin: 0 0 2rem; }
+.brancusi-portrait img { display: block; width: min(100%, 260px); height: auto; }
+.brancusi-quote { margin: 0; padding: 1.5rem 0; }
+.brancusi-quote + .brancusi-quote { border-top: 1px solid var(--rule); }
+.brancusi-quote blockquote { margin: 0; }
+.brancusi-quote blockquote p { max-width: 30em; margin: 0; font: italic clamp(1.45rem, 3vw, 2.2rem)/1.3 "Cormorant Garamond", Georgia, serif; }
+.brancusi-quote figcaption { margin-top: .9rem; color: var(--muted); font-size: .9rem; }
 .about-copy { padding-bottom: 4rem; }
 .about-copy .prose { max-width: 52em; margin: 0 auto; }
 .about-copy .prose p { margin: 0 0 .7em; font-size: 1.2rem; text-align: justify; }
