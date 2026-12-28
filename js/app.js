@@ -258,7 +258,7 @@ if (svg) {
 // as a secondary reference while the main page follows documented relationships.
 const circlePeople = document.querySelector("#circle-people");
 if (circlePeople) {
-  const records = PEOPLE.filter(p => p.id !== "george");
+  const records = PEOPLE.filter(p => !["george", "brancusi", "circle-3", "circle-10"].includes(p.id));
   circlePeople.innerHTML = records.map(p => `
     <article class="circle-record" id="${p.id}">
       ${p.image ? `<figure><img src="${p.image}" alt="${p.imageAlt || `Portretul lui ${p.name}`}"/><figcaption>${p.imageCredit ? `${p.imageCredit}. ` : ""}${p.source ? `Sursa fotografiei: <a class="link" href="${p.source}">${p.sourceLabel}</a>` : ""}</figcaption></figure>` : ""}
