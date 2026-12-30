@@ -155,7 +155,7 @@ a.card:hover { border-color: var(--accent); }
 .thought-quote { margin: 0; padding: 1.5rem 0 1.7rem; }
 .thought-quote + .thought-quote { border-top: 1px solid var(--rule); }
 .thought-quote blockquote { margin: 0; }
-.thought-quote blockquote p { max-width: 25em; margin: 0; color: var(--ink); font: italic clamp(1.7rem, 3.2vw, 2.65rem)/1.2 "Cormorant Garamond", Georgia, serif; }
+.thought-quote blockquote p { max-width: none; margin: 0; color: var(--ink); font: italic clamp(1.7rem, 3.2vw, 2.65rem)/1.2 "Cormorant Garamond", Georgia, serif; }
 .thought-quote figcaption { margin-top: 1rem; color: var(--muted); font: 500 .72rem/1.45 "Lato", Arial, sans-serif; letter-spacing: .12em; }
 
 @media (max-width: 600px) {
