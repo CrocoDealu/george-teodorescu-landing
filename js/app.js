@@ -237,6 +237,7 @@ if (svg) {
       ${p.image ? `<figure class="person-portrait"><img src="${p.image}" alt="${p.imageAlt || `Portretul lui ${p.name}`}"><figcaption>${p.imageCredit ? `${p.imageCredit}. ` : ""}Sursa fotografiei: <a class="link" href="${p.source}">${p.sourceLabel}</a></figcaption></figure>` : ""}
       ${secondaryPortrait(p)}
       <hr class="rule">
+      ${p.biography ? `<p>${p.biography}</p>` : ""}
       ${p.relation ? `<p>${p.relation}</p>` : ""}
       ${items.length ? `<p class="label">Lucrări și documente</p><ul>${items.map(i =>
         `<li><a class="link" href="${itemUrl(i)}">${i.title}</a> <span class="muted">(${i.type}, ${i.date})</span></li>`).join("")}</ul>` : ""}
@@ -267,6 +268,7 @@ if (circlePeople) {
       ${secondaryPortrait(p)}
       <p class="label muted">${[p.role, p.years].filter(Boolean).join(" · ") || "Fișă biografică"}</p>
       <h3>${p.name}</h3>
+      ${p.biography ? `<p>${p.biography}</p>` : ""}
       ${p.relation ? `<p>${p.relation}</p>` : ""}
     </article>`).join("");
 
