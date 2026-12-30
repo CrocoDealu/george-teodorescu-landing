@@ -235,6 +235,7 @@ if (svg) {
       <h2>${p.name}</h2>
       ${p.place || p.years ? `<p class="muted">${[p.place, p.years].filter(Boolean).join(" · ")}</p>` : ""}
       ${p.image ? `<figure class="person-portrait"><img src="${p.image}" alt="${p.imageAlt || `Portretul lui ${p.name}`}"><figcaption>${p.imageCredit ? `${p.imageCredit}. ` : ""}Sursa fotografiei: <a class="link" href="${p.source}">${p.sourceLabel}</a></figcaption></figure>` : ""}
+      ${secondaryPortrait(p)}
       <hr class="rule">
       ${p.relation ? `<p>${p.relation}</p>` : ""}
       ${items.length ? `<p class="label">Lucrări și documente</p><ul>${items.map(i =>
@@ -256,12 +257,14 @@ if (svg) {
 
 // Narrative Circle: keep earlier biographical notes, portraits and citations available
 // as a secondary reference while the main page follows documented relationships.
+const secondaryPortrait = p => p.secondaryImage ? `<figure class="secondary-portrait"><img src="${p.secondaryImage}" alt="${p.secondaryAlt || p.name}"><figcaption>${p.secondaryCredit || ""} ${p.secondarySource ? `<a class="link" href="${p.secondarySource}">artEXIT</a>` : ""}</figcaption></figure>` : "";
 const circlePeople = document.querySelector("#circle-people");
 if (circlePeople) {
   const records = PEOPLE.filter(p => !["george", "brancusi", "circle-3", "circle-10"].includes(p.id));
   circlePeople.innerHTML = records.map(p => `
     <article class="circle-record" id="${p.id}">
       ${p.image ? `<figure><img src="${p.image}" alt="${p.imageAlt || `Portretul lui ${p.name}`}"/><figcaption>${p.imageCredit ? `${p.imageCredit}. ` : ""}${p.source ? `Sursa fotografiei: <a class="link" href="${p.source}">${p.sourceLabel}</a>` : ""}</figcaption></figure>` : ""}
+      ${secondaryPortrait(p)}
       <p class="label muted">${[p.role, p.years].filter(Boolean).join(" · ") || "Fișă biografică"}</p>
       <h3>${p.name}</h3>
       ${p.relation ? `<p>${p.relation}</p>` : ""}
