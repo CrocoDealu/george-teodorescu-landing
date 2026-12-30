@@ -256,30 +256,55 @@ if (svg) {
   select(location.hash.slice(1));
 }
 
-// Narrative Circle: keep earlier biographical notes, portraits and citations available
-// as a secondary reference while the main page follows documented relationships.
+// Compact artistic circle
 const secondaryPortrait = p => p.secondaryImage ? `<figure class="secondary-portrait"><img src="${p.secondaryImage}" alt="${p.secondaryAlt || p.name}"><figcaption>${p.secondaryCredit || ""} ${p.secondarySource ? `<a class="link" href="${p.secondarySource}">artEXIT</a>` : ""}</figcaption></figure>` : "";
 const circlePeople = document.querySelector("#circle-people");
 if (circlePeople) {
-  const records = PEOPLE.filter(p => !["george", "brancusi", "circle-3", "circle-10"].includes(p.id));
-  circlePeople.innerHTML = records.map(p => `
-    <article class="circle-record" id="${p.id}">
-      ${p.image ? `<figure><img src="${p.image}" alt="${p.imageAlt || `Portretul lui ${p.name}`}"/><figcaption>${p.imageCredit ? `${p.imageCredit}. ` : ""}${p.source ? `Sursa fotografiei: <a class="link" href="${p.source}">${p.sourceLabel}</a>` : ""}</figcaption></figure>` : ""}
-      ${secondaryPortrait(p)}
-      <p class="label muted">${[p.role, p.years].filter(Boolean).join(" · ") || "Fișă biografică"}</p>
-      <h3>${p.name}</h3>
-      ${p.biography ? `<p>${p.biography}</p>` : ""}
-      ${p.relation ? `<p>${p.relation}</p>` : ""}
-    </article>`).join("");
-
-  const openRecordFromHash = () => {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    const details = target?.closest("details");
-    if (details) {
-      details.open = true;
-      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
-    }
+  const featured = [...document.querySelectorAll(".circle-story > .circle-gallery > .circle-record")];
+  const featuredRecords = featured.map(card => ({
+    id: card.id,
+    name: card.querySelector("h2").textContent,
+    content: card.innerHTML
+  }));
+  const records = [...featuredRecords, ...PEOPLE.filter(p => !["george", "brancusi", "circle-3", "circle-10"].includes(p.id)).map(p => ({
+    id: p.id, name: p.name,
+    content: `${p.image ? `<figure><img src="${p.image}" alt="${p.imageAlt || p.name}"><figcaption>${p.imageCredit ? p.imageCredit + ". " : ""}${p.source ? `<a class="link" href="${p.source}">${p.sourceLabel}</a>` : ""}</figcaption></figure>` : ""}
+    ${secondaryPortrait(p)}
+    <p class="label muted">${[p.role, p.years].filter(Boolean).join(" · ")}</p>
+    ${p.biography ? `<p>${p.biography}</p>` : ""}
+    ${p.relation ? `<p>${p.relation}</p>` : ""}`
+  }))];
+  featured.forEach(card => card.parentElement.hidden = true);
+  records.sort((a,b) => a.id === "brancusi" ? -1 : b.id === "brancusi" ? 1 : a.name.localeCompare(b.name, "ro"));
+  const dialog = document.createElement("dialog");
+  dialog.className = "circle-dialog";
+  dialog.innerHTML = '<button type="button" class="circle-dialog-close" aria-label="Închide">×</button><div class="circle-dialog-content"></div>';
+  document.body.append(dialog);
+  const content = dialog.querySelector(".circle-dialog-content");
+  let active;
+  const open = id => {
+    const record = records.find(r => r.id === id);
+    if (!record) return;
+    active = id;
+    const template = document.createElement("div");
+    template.innerHTML = record.content;
+    template.querySelectorAll("h2,h3").forEach(h => h.remove());
+    content.innerHTML = `<h2 id="circle-dialog-title">${record.name}</h2>${template.innerHTML}`;
+    dialog.setAttribute("aria-labelledby", "circle-dialog-title");
+    if (!dialog.open) dialog.showModal();
   };
-  addEventListener("hashchange", openRecordFromHash);
-  openRecordFromHash();
+  circlePeople.innerHTML = records.map(r => `<button class="circle-name${r.id === "brancusi" ? " featured" : ""}" type="button" id="${r.id}" data-person="${r.id}" aria-haspopup="dialog">${r.name}</button>`).join("");
+  circlePeople.addEventListener("click", e => {
+    const button = e.target.closest("[data-person]");
+    if (button) { history.replaceState(null, "", "#" + button.dataset.person); open(button.dataset.person); }
+  });
+  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => {
+    if (location.hash === "#" + active) history.replaceState(null, "", location.pathname + location.search);
+    document.getElementById(active)?.focus();
+  });
+  const fromHash = () => open(decodeURIComponent(location.hash.slice(1)));
+  addEventListener("hashchange", fromHash);
+  fromHash();
 }

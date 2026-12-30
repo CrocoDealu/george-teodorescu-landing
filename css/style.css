@@ -431,3 +431,20 @@ a.card:hover { border-color: var(--accent); }
 
 /* Work-in-progress strip */
 .wip { background: var(--ink); color: var(--paper); text-align: center; padding: .45rem 16px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Names in the artistic circle */
+.circle-story > .circle-gallery[hidden] { display: none; }
+#circle-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .75rem; align-items: stretch; padding: 1.5rem 0 3rem; }
+.circle-name { min-height: 4.5rem; padding: .8rem 1rem; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: 500 clamp(1.3rem, 2.2vw, 1.75rem)/1.15 var(--display); text-align: left; cursor: pointer; }
+.circle-name:hover, .circle-name:focus-visible { background: var(--card); border-color: var(--accent); color: var(--accent-dark); }
+.circle-name.featured { border-left: 3px solid var(--accent); }
+.circle-dialog { width: min(680px, calc(100% - 2rem)); max-width: none; max-height: 88vh; overflow: auto; padding: clamp(1.5rem, 4vw, 3rem); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); }
+.circle-dialog::backdrop { background: rgb(30 25 20 / .62); }
+.circle-dialog-close { position: absolute; top: .7rem; right: .9rem; border: 0; background: transparent; color: var(--muted); font: 2rem/1 var(--display); cursor: pointer; }
+.circle-dialog h2 { font-size: clamp(2rem, 5vw, 3rem); padding-right: 1.5rem; }
+.circle-dialog figure { margin: 1rem 0; }
+.circle-dialog figure img { max-height: 320px; width: auto; max-width: 100%; object-fit: contain; }
+.circle-dialog figcaption { margin-top: .4rem; color: var(--muted); font-size: .85rem; }
+@media (max-width: 600px) {
+  .circle-dialog { width: calc(100% - 1rem); max-height: 94vh; }
+}
