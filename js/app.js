@@ -257,15 +257,7 @@ if (svg) {
 }
 
 // Compact artistic circle
-const mediCorrespondence = [
-  // Add entries with date (YYYY-MM-DD), label, facsimile and transcription.
-];
-const mediLettersMarkup = () => mediCorrespondence.slice().sort((a,b) => a.date.localeCompare(b.date)).map(letter =>
-  `<details class="medi-letter"><summary>${letter.label}</summary>
-    <figure><a href="${letter.facsimile}" target="_blank" rel="noopener"><img src="${letter.facsimile}" alt="Facsimilul scrisorii, ${letter.label}"></a></figure>
-    <div class="medi-transcription">${letter.transcription}</div>
-    <p><em>Sursa documentului: prin amabilitatea domnului Cătălin Davidescu.</em></p>
-  </details>`).join("");
+const mediLettersMarkup = () => [...mediCorrespondence].sort((a,b) => a.date.localeCompare(b.date)).map(letter => letter.html).join("");
 const secondaryPortrait = p => p.secondaryImage ? `<figure class="secondary-portrait"><img src="${p.secondaryImage}" alt="${p.secondaryAlt || p.name}"><figcaption>${p.secondaryCredit || ""} ${p.secondarySource ? `<a class="link" href="${p.secondarySource}">artEXIT</a>` : ""}</figcaption></figure>` : "";
 const circlePeople = document.querySelector("#circle-people");
 if (circlePeople) {
