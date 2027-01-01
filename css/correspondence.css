@@ -25,8 +25,8 @@
 .letter-record-source p:last-child { margin-bottom: 0; }
 .correspondence-excerpts { margin-top: 1rem; padding: 1.3rem; border: 1px solid var(--rule); background: var(--paper); }
 .correspondence-sources { border-bottom: 0; }
-.archive-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 0 0 1.4rem; }
-.archive-tabs button { min-height: 3.25rem; padding: .65rem .55rem; font-size: clamp(.85rem, 1.7vw, 1rem); letter-spacing: .04em; line-height: 1.2; text-align: center; text-transform: none; }
+.archive-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin: 0 0 1.4rem; }
+.archive-tabs button { min-width: 0; min-height: 2.6rem; padding: .4rem .3rem; font-size: clamp(.75rem, 1.4vw, .95rem); letter-spacing: 0; line-height: 1.15; text-align: center; text-transform: none; }
 .archive[hidden] { display: none; }
 .research-journal { max-width: 62rem; }
 .research-entry { max-width: 54rem; border: 1px solid #d8cfbf; background: #faf7ee; box-shadow: 0 12px 32px rgb(52 42 27 / 5%); }
@@ -48,7 +48,7 @@
   .correspondence-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .8rem; }
   .letter-text { line-height: 1.32; }
   .archive-tabs { gap: .3rem; }
-  .archive-tabs button { padding: .6rem .2rem; font-size: .72rem; letter-spacing: 0; }
+  .archive-tabs button { padding: .35rem .1rem; font-size: clamp(.6rem, 2.5vw, .75rem); letter-spacing: 0; overflow-wrap: anywhere; }
   .research-entry summary { padding: .9rem 1rem; }
   .research-entry-body { padding: 0 1rem 1rem; }
 }
