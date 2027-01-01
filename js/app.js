@@ -52,6 +52,7 @@ if (archive) {
   if (!isWork) {
     const tabs = [...document.querySelectorAll(".archive-tabs [role=tab]")];
     const correspondence = document.querySelector("#archive-panel-correspondence");
+    const thoughts = document.querySelector("#archive-panel-thoughts");
     const journal = document.querySelector("#archive-panel-journal");
     const requestedType = new URLSearchParams(location.search).get("type");
     const hashCard = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
@@ -64,11 +65,13 @@ if (archive) {
       const selectedType = tab.dataset.archiveTab;
       const showCorrespondence = selectedType === "correspondence";
       const showJournal = selectedType === "jurnal";
+      const showThoughts = selectedType === "ganduri";
+      if (thoughts) thoughts.hidden = !showThoughts;
       tabs.forEach(candidate => candidate.setAttribute("aria-selected", candidate === tab));
       correspondence.hidden = !showCorrespondence;
       journal.hidden = !showJournal;
-      archive.hidden = showCorrespondence || showJournal;
-      if (!showCorrespondence && !showJournal) {
+      archive.hidden = showCorrespondence || showJournal || showThoughts;
+      if (!showCorrespondence && !showJournal && !showThoughts) {
         archive.setAttribute("aria-labelledby", tab.id);
         archive.querySelectorAll(".card").forEach(card => {
           card.hidden = card.dataset.type !== selectedType;

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=bire-1952">
+<link rel="stylesheet" href="css/style.css?v=archive-thoughts">
 <link rel="stylesheet" href="css/correspondence.css?v=archive-nav-compact-2">
 </head>
 <body>
@@ -24,7 +24,7 @@
       <a href="index.html">Acasă</a>
       <a href="life.html">Viața</a>
       <a href="work.html">Opera</a>
-      <a href="ganduri-in-piatra.html">Gânduri în piatră</a>
+      <a href="atelierul-parizian.html">Atelierul parizian</a>
       <a href="archive.html" aria-current="page">Arhiva</a>
       <a href="family.html">Familia și genealogia</a>
       <a href="circle.html">Universul său</a>
@@ -40,6 +40,7 @@
   <div class="filters archive-tabs" role="tablist" aria-label="Rubrici din arhivă">
     <button id="archive-tab-correspondence" type="button" role="tab" aria-controls="archive-panel-correspondence" aria-selected="true" data-archive-tab="correspondence">Corespondență</button>
     <button id="archive-tab-photos" type="button" role="tab" aria-controls="archive-panel-documents" aria-selected="false" data-archive-tab="Fotografii">Fotografii</button>
+    <button id="archive-tab-thoughts" type="button" role="tab" aria-controls="archive-panel-thoughts" aria-selected="false" data-archive-tab="ganduri">Gânduri în piatră</button>
     <button id="archive-tab-press" type="button" role="tab" aria-controls="archive-panel-documents" aria-selected="false" data-archive-tab="Presă">Presă</button>
     <button id="archive-tab-journal" type="button" role="tab" aria-controls="archive-panel-journal" aria-selected="false" data-archive-tab="jurnal">Jurnal de cercetare</button>
   </div>
@@ -69,6 +70,35 @@
       </a>
     </nav>
   </section>
+  <div id="archive-panel-thoughts" role="tabpanel" aria-labelledby="archive-tab-thoughts" hidden>
+  <h2>Gânduri în piatră</h2>
+  <section class="thoughts-list" aria-label="Citate de George Teodorescu">
+    <figure class="thought-quote">
+      <blockquote><p>„Arta este ardere şi jertfă, iar noi sculptorii nu suntem scutiţi de obol.”</p></blockquote>
+    </figure>
+    <figure class="thought-quote">
+      <blockquote><p>„Am cioplit mult în mine însumi.”</p></blockquote>
+    </figure>
+    <figure class="thought-quote">
+      <blockquote><p>„Asupra a două caractere aş putea scrie la infinit: Mama şi Maestrul Brâncuşi.”</p></blockquote>
+    </figure>
+    <figure class="thought-quote">
+      <blockquote><p>„Arta e făcută pentru mulţi, dar ce păcat că nu cîţi o vor o pot face.”</p></blockquote>
+    </figure>
+    <figure class="thought-quote">
+      <blockquote><p>„A fost odată un vis frumos «11 Impasse Ronsin», linişte şi gândeam la sculptură.”</p></blockquote>
+    </figure>
+    <figure class="thought-quote">
+      <blockquote><p>„Mai bine să sufăr de foame acolo, decât în mizeria spirituală de aici.”</p></blockquote>
+    </figure>
+    <figure class="thought-quote">
+      <blockquote><p>„E grea lupta cu răul, însă nu imposibilă.”</p></blockquote>
+    </figure>
+    <figure class="thought-quote">
+      <blockquote><p>„poţi sta de vorbă cu tine însuţi, nu importă unde, numai să ştii să înţelegi ceea ce trebuie înţeles.”</p></blockquote>
+    </figure>
+  </section>
+  </div>
   <div class="archive" id="archive-panel-documents" data-kind="document" role="tabpanel" aria-labelledby="archive-tab-photos" aria-live="polite" hidden></div>
   <section class="research-journal" id="archive-panel-journal" role="tabpanel" aria-labelledby="archive-tab-journal" hidden>
     <details class="research-entry" id="journal-dutu-istrati" data-type="jurnal">
@@ -142,6 +172,6 @@
   </div>
 </footer>
 <script src="js/data.js?v=bire-1952"></script>
-<script src="js/app.js?v=clean-press"></script>
+<script src="js/app.js?v=archive-thoughts"></script>
 </body>
 </html>
