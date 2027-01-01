@@ -49,6 +49,9 @@ const PEOPLE = [
 
 // kind: "work" | "document". type drives the filters. added (YYYY-MM-DD) feeds "Recently added" on Home.
 const ITEMS = [
+  { id: "W-027", added: "2026-12-13", kind: "work", type: "Sculptură", title: "Femeie nudă șezând", date: "", place: "",
+    image: "assets/img/femeie-nuda-sezand.jpg", imageAlt: "Femeie nudă șezând, gips patinat.", cardCaption: "Gips patinat · 34 × 85 cm",
+    description: "<p>Gips patinat, 34 × 85 cm.</p>", references: [], people: [] },
   { id: "W-005", added: "2026-11-29", kind: "work", type: "Sculptură", title: "Fântâna anotimpurilor", date: "1940", place: "Blocul Domnica, Calea Victoriei nr. 101, București",
     locationLabel: "Amplasament", description: "<p>Realizată în 1940, pe când George Teodorescu era încă student, <em>Fântâna anotimpurilor</em> este cea mai timpurie lucrare monumentală identificată a sculptorului și singura sa operă păstrată in situ, în amplasamentul pentru care a fost concepută.</p><p>Potrivit informațiilor consemnate de Romulus Zaharia și reluate de Andrei Paleolog, lucrarea a fost realizată la comanda arhitectului Jean Văleanu pentru curtea interioară a Blocului Domnica, de pe Calea Victoriei nr. 101, București.</p><p>Ansamblul este alcătuit dintr-un bazin circular și un corp central cu patru reliefuri alegorice reprezentând Primăvara, Vara, Toamna și Iarna. Pe relieful Primăverii se păstrează monograma „GT”, un indiciu material important pentru atribuirea lucrării lui George Teodorescu.</p><p>Documentată fotografic în amplasamentul originar în 2026, fântâna rămâne o mărturie rară a începuturilor creației sculptorului și a întâlnirii dintre sculptură și arhitectura modernistă bucureșteană.</p>",
     image: "assets/img/fantana-anotimpurilor.jpeg", imageAlt: "Vedere de ansamblu a Fântânii anotimpurilor, în curtea Blocului Domnica.",
