@@ -461,3 +461,4 @@ a.card:hover { border-color: var(--accent); }
 .medi-postcard-verso { float: right; width: min(42%, 230px); margin: .25rem 0 1rem 1rem !important; }
 .medi-postcard-verso img { width: 100%; height: auto; }
 @media (max-width: 480px) { .medi-postcard-verso { float: none; width: min(100%, 260px); margin: 1rem 0 !important; } }
+#D-033 img.archive-photo { aspect-ratio: auto; height: auto; object-fit: contain; filter: none; }

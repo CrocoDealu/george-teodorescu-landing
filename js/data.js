@@ -49,6 +49,12 @@ const PEOPLE = [
 
 // kind: "work" | "document". type drives the filters. added (YYYY-MM-DD) feeds "Recently added" on Home.
 const ITEMS = [
+  { id: "D-033", added: "2026-12-13", kind: "document", type: "Presă", title: "George Teodorescu – necrolog în presa exilului românesc (1952)", date: "30 septembrie 1952", place: "B.I.R.E. · p. 7",
+    image: "assets/img/necrolog-george-teodorescu-bire-1952.png", imageAlt: "Decupajul necrologului lui George Teodorescu din B.I.R.E., 30 septembrie 1952.", imageZoom: true,
+    text: "La trei săptămâni după dispariția sculptorului George Teodorescu, publicația pariziană B.I.R.E., destinată românilor din exil, îi consacra o scurtă notă necrologică. Textul evocă talentul artistului, boala sa și speranța de vindecare păstrată până în ultimele clipe, precum și prezența prietenilor și a admiratorilor la înmormântare. Documentul constituie o mărturie contemporană asupra notorietății și aprecierii de care sculptorul se bucura în mediul exilului românesc.",
+    note: "Necrologul indică vârsta de 38 de ani. În realitate, George Teodorescu avea 37 de ani la data decesului.",
+    source: "B.I.R.E. – Buletin de informație pentru români în exil, anul V, nr. 18 (142), Paris, 30 septembrie 1952, p. 7, rubrica «Dela corespondenții noștri», nota «Paris», autor nesemnat.",
+    sourceUrl: "https://www.arhivaexilului.ro/pdfs/Reviste/BIRE/1952/18%28142%29.pdf#page=7", digitalSource: "Arhiva Exilului – IICCMER, colecția B.I.R.E.", people: ["george"] },
   { id: "W-027", added: "2026-12-13", kind: "work", type: "Sculptură", title: "Femeie nudă șezând", date: "", place: "",
     image: "assets/img/femeie-nuda-sezand.jpg", imageAlt: "Femeie nudă șezând, gips patinat.", cardCaption: "Gips patinat · 34 × 85 cm",
     description: "<p>Gips patinat, 34 × 85 cm.</p>", references: [], people: [] },
