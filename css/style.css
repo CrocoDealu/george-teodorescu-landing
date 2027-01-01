@@ -456,3 +456,4 @@ a.card:hover { border-color: var(--accent); }
 .circle-dialog .medi-gallery img { width: 100%; height: 110px; object-fit: contain; background: var(--card); border: 1px solid var(--rule); }
 .medi-transcription p { margin: .65rem 0; }
 @media (max-width: 480px) { .circle-dialog .medi-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.medi-transcription .letter-section-break { margin-top: 2rem; }
