@@ -257,6 +257,15 @@ if (svg) {
 }
 
 // Compact artistic circle
+const mediCorrespondence = [
+  // Add entries with date (YYYY-MM-DD), label, facsimile and transcription.
+];
+const mediLettersMarkup = () => mediCorrespondence.slice().sort((a,b) => a.date.localeCompare(b.date)).map(letter =>
+  `<details class="medi-letter"><summary>${letter.label}</summary>
+    <figure><a href="${letter.facsimile}" target="_blank" rel="noopener"><img src="${letter.facsimile}" alt="Facsimilul scrisorii, ${letter.label}"></a></figure>
+    <div class="medi-transcription">${letter.transcription}</div>
+    <p><em>Sursa documentului: prin amabilitatea domnului Cătălin Davidescu.</em></p>
+  </details>`).join("");
 const secondaryPortrait = p => p.secondaryImage ? `<figure class="secondary-portrait"><img src="${p.secondaryImage}" alt="${p.secondaryAlt || p.name}"><figcaption>${p.secondaryCredit || ""} ${p.secondarySource ? `<a class="link" href="${p.secondarySource}">artEXIT</a>` : ""}</figcaption></figure>` : "";
 const circlePeople = document.querySelector("#circle-people");
 if (circlePeople) {
@@ -289,9 +298,11 @@ if (circlePeople) {
     const template = document.createElement("div");
     template.innerHTML = record.content;
     template.querySelectorAll("h2,h3").forEach(h => h.remove());
-    content.innerHTML = `<h2 id="circle-dialog-title">${record.name}</h2>${template.innerHTML}`;
+    const mediLetters = id === "circle-3" ? `<section class="medi-correspondence" id="medi-correspondence"><h3>Corespondența cu Medi Dinu</h3><div class="medi-letter-list">${mediLettersMarkup()}</div></section>` : "";
+    content.innerHTML = `<h2 id="circle-dialog-title">${record.name}</h2>${template.innerHTML}${mediLetters}`;
     dialog.setAttribute("aria-labelledby", "circle-dialog-title");
     if (!dialog.open) dialog.showModal();
+    if (id === "circle-3" && new URLSearchParams(location.search).get("section") === "medi-correspondence") content.querySelector("#medi-correspondence").scrollIntoView({ block: "start" });
   };
   circlePeople.innerHTML = records.map(r => `<button class="circle-name${r.id === "brancusi" ? " featured" : ""}" type="button" id="${r.id}" data-person="${r.id}" aria-haspopup="dialog">${r.name}</button>`).join("");
   circlePeople.addEventListener("click", e => {
@@ -304,7 +315,7 @@ if (circlePeople) {
     if (location.hash === "#" + active) history.replaceState(null, "", location.pathname + location.search);
     document.getElementById(active)?.focus();
   });
-  const fromHash = () => open(decodeURIComponent(location.hash.slice(1)));
+  const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); open(id === "medi-correspondence" ? "circle-3" : id); };
   addEventListener("hashchange", fromHash);
   fromHash();
 }
