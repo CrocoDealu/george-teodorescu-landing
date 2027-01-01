@@ -282,7 +282,8 @@ if (circlePeople) {
     ${p.relation ? `<p>${p.relation}</p>` : ""}`
   }))];
   featured.forEach(card => card.parentElement.hidden = true);
-  records.sort((a,b) => a.id === "brancusi" ? -1 : b.id === "brancusi" ? 1 : a.name.localeCompare(b.name, "ro"));
+  const surname = name => name.replace(/\s*\([^)]*\)/g, "").trim().split(/\s+/).pop();
+  records.sort((a,b) => a.id === "brancusi" ? -1 : b.id === "brancusi" ? 1 : surname(a.name).localeCompare(surname(b.name), "ro") || a.name.localeCompare(b.name, "ro"));
   const dialog = document.createElement("dialog");
   dialog.className = "circle-dialog";
   dialog.innerHTML = '<button type="button" class="circle-dialog-close" aria-label="Închide">×</button><div class="circle-dialog-content"></div>';

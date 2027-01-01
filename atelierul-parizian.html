@@ -1,5 +1,11 @@
 <!doctype html>
-<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelierul parizian · George Teodorescu</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><style>.atelier-contents { border-block: 1px solid var(--rule); padding: 1rem 0; margin-bottom: 2rem; } .atelier-contents ol { margin: 0; padding-left: 1.5rem; } main section { margin-bottom: 2rem; scroll-margin-top: 1rem; } #surse li { margin-bottom: .65rem; }</style></head>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelierul parizian · George Teodorescu</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><style>
+.atelier-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 0 0 2rem; }
+.atelier-tabs button { min-width: 0; min-height: 2.6rem; padding: .4rem .3rem; font: inherit; font-size: clamp(.7rem, 1.4vw, .95rem); line-height: 1.15; color: var(--ink); background: transparent; border: 1px solid var(--rule); cursor: pointer; }
+.atelier-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+main section { margin-bottom: 2rem; }
+#surse li { margin-bottom: .65rem; }
+</style></head>
 <body><header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">
@@ -21,13 +27,11 @@
 </header>
 <main class="wrap">
   <div class="page-head"><h1>Atelierul parizian</h1><p>11, impasse Ronsin, Paris</p></div>
-  <nav class="atelier-contents" aria-label="Cuprins">
-    <ol>
-      <li><a href="#artisti-si-ateliere">Impasse Ronsin – artiști și ateliere</a></li>
-      <li><a href="#atelierul-lui-george-teodorescu">Atelierul lui George Teodorescu</a></li>
-      <li><a href="#cronologia-ocupantilor">Cronologia ocupanților</a></li>
-      <li><a href="#surse">Surse și bibliografie</a></li>
-    </ol>
+    <nav class="atelier-tabs" aria-label="Secțiunile atelierului">
+    <button type="button" aria-controls="artisti-si-ateliere" aria-pressed="true">Impasse Ronsin – artiști și ateliere</button>
+    <button type="button" aria-controls="atelierul-lui-george-teodorescu" aria-pressed="false">Atelierul lui George Teodorescu</button>
+    <button type="button" aria-controls="cronologia-ocupantilor" aria-pressed="false">Cronologia ocupanților</button>
+    <button type="button" aria-controls="surse" aria-pressed="false">Surse și bibliografie</button>
   </nav>
   <section id="artisti-si-ateliere"><h2>Impasse Ronsin – artiști și ateliere</h2>
     <p>Paris, 1892. Pictorul american Stephen Seymour Thomas își imortalizează primul atelier parizian într-un mic tablou în ulei, <em>First Studio in Paris</em>. Peisajul înzăpezit, cu aspect aproape rural, constituie una dintre reprezentările timpurii ale impasse Ronsin, într-o perioadă în care fostele grădini de zarzavat și terenurile horticole cedau treptat locul construcțiilor urbane. Deschisă în 1864 sub numele de impasse du Luxembourg și redenumită în 1877, străduța păstra încă urmele acestor începuturi.</p>
@@ -35,16 +39,16 @@
     <p>În arondismentul al XV-lea al Parisului, în apropierea Montparnasse-ului, la numărul 152 de pe rue de Vaugirard, se deschidea această străduță de numai 125 de metri lungime și 8 metri lățime, unde s-au succedat, vreme de aproape un secol, generații de pictori și sculptori. Potrivit cercetărilor istoricului de artă Elsa Noël-Guesnon, aproape 250 de artiști au lucrat aici între anii 1880 și 1971, unii pentru câteva luni, alții pentru o viață întreagă.</p>
     <p>Impasse Ronsin nu a dat naștere unei școli și nici unui program estetic comun. Particularitatea sa consta tocmai în libertatea cu care puteau coexista, la câțiva pași distanță, tradiția sculpturii academice, practica artizanală a cioplirii pietrei și cele mai îndrăznețe experimente ale artei moderne.</p>
     <p>De istoria locului se leagă numele unor artiști precum Alfred Boucher, Stephen Seymour Thomas, Odilon Redon, Marie Vassilieff, Paul Capellaro, Joseph Lacasse, Constantin Brâncuși, André Del Debbio, Max Ernst, Alexandre Istrati, Natalia Dumitresco, Hanna Ben-Dov, Oscar Chelimsky, William N. Copley, Claude și François-Xavier Lalanne, Jean Tinguely, Eva Aeppli, James Metcalf, Daniel Spoerri, Larry Rivers și Niki de Saint Phalle.</p>
-    <p>În această succesiune de generații se înscrie și prezența sculptorilor români Mircea Basarab, Constantin Farama și George Teodorescu.</p>
+    <p>În această succesiune de generații se înscrie și prezența sculptorilor români Mircea Bassarab, Constantin Farama și George Teodorescu.</p>
     <p>Instalat în impasse Ronsin în 1916, mai întâi la numărul 8, apoi la numărul 11, Constantin Brâncuși a devenit una dintre figurile centrale ale vieții artistice de aici. Prin extinderi succesive și prin atenția acordată raporturilor dintre sculpturi, socluri, lumină și spațiu, Brâncuși a conferit atelierului însuși valoarea unei opere.</p>
     <p>Trei decenii mai târziu, George Teodorescu își stabilea atelierul în aceeași impasse. Format în mediul artistic românesc și având deja o activitate expozițională proprie, tânărul sculptor îl întâlnea pe Brâncuși într-un moment al propriilor căutări artistice. Corespondența păstrată și mărturiile contemporanilor evocă o apropiere care depășea raporturile obișnuite de vecinătate. Într-un interviu acordat istoricului de artă Doina Lemny, în decembrie 1994, doctorul Pascu Atanasiu își amintea că, însoțit de bunul său prieten Gigi Teodorescu, trecuse pentru prima dată pragul atelierului lui Brâncuși.</p>
     <p>Un loc aparte în istoria impasse Ronsin îi revine sculptorului André Del Debbio. Profesor și practician al sculpturii în piatră, acesta a deschis aici o școală de modelaj și cioplire directă, în cele două ateliere pe care le închiriase. Preocupat de păstrarea memoriei locului, a adunat de-a lungul anilor fotografii, scrisori, documente și obiecte rămase de la artiștii care îl precedaseră. Fiul său, cineastul și colecționarul Christophe-Emmanuel Del Debbio, a continuat această operă de recuperare documentară.</p>
     <p>Extinderea spitalului Necker a dus la demolarea treptată a atelierelor. În 1971, André Del Debbio, unul dintre ultimii artiști rămași în impasse Ronsin, era nevoit să părăsească locul.</p>
     <p>Dincolo de istoria marilor nume care i-au asigurat celebritatea, impasse Ronsin păstrează, prin documentele și mărturiile care i-au supraviețuit, și istoria unor artiști ale căror destine au rămas în umbra posterității. Unul dintre ei este sculptorul George Teodorescu.</p>
   </section>
-  <section id="atelierul-lui-george-teodorescu"><h2>Atelierul lui George Teodorescu</h2></section>
-  <section id="cronologia-ocupantilor"><h2>Cronologia ocupanților</h2></section>
-  <section id="surse">
+  <section id="atelierul-lui-george-teodorescu" hidden><h2>Atelierul lui George Teodorescu</h2></section>
+  <section id="cronologia-ocupantilor" hidden><h2>Cronologia ocupanților</h2></section>
+  <section id="surse" hidden>
     <h2>Surse și bibliografie</h2>
     <ul>
       <li>Elsa Noël-Guesnon, „Impasse Ronsin, la cité d’artistes oubliée de Montparnasse”, <em>Bulletin de la Société historique et archéologique du XVème arrondissement</em>, nr. 61, primăvara 2023, versiune ilustrată suplimentar în 2025.</li>
@@ -57,4 +61,14 @@
     </ul>
   </section>
 </main>
+<script>
+const atelierButtons = [...document.querySelectorAll('.atelier-tabs button')];
+atelierButtons.forEach(button => button.addEventListener('click', () => {
+  atelierButtons.forEach(item => {
+    const active = item === button;
+    item.setAttribute('aria-pressed', String(active));
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+  });
+}));
+</script>
 </body></html>
