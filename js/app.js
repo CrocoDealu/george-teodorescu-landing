@@ -39,13 +39,13 @@ if (archive) {
       ${i.image ? `${isWork ? `<button class="work-open-image" type="button" data-work-open="${i.id}" aria-haspopup="dialog" aria-label="Deschide prezentarea operei ${i.title}">` : ""}${i.imageZoom ? `<a href="${i.image}" target="_blank" rel="noopener" aria-label="Mărește decupajul">` : ""}<img class="${!isWork ? "archive-photo" : ""}" src="${i.image}" alt="${i.imageAlt || i.title}">${i.imageZoom ? "</a>" : ""}${isWork ? `</button>` : ""}` : ""}
       ${isWork && i.cardCaption ? `<p class="work-card-caption">${i.cardCaption}</p>` : ""}
       <div class="card-body">
-        <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} ${isWork || i.type === "Fotografii" ? "" : `<span class="id">${i.id}</span>`}</div>
+        <div class="meta">${[i.type, i.date || i.dateStatus, i.place].filter(Boolean).join(" · ")} </div>
         <h2>${isWork ? `<button class="work-title" type="button" data-work-open="${i.id}" aria-haspopup="dialog">${i.title}</button>` : i.title}</h2>
         ${i.text ? `<p>${i.text}</p>` : ""}
         ${i.note ? `<p><strong>Notă editorială:</strong> ${i.note}</p>` : ""}
         ${i.source ? `<p><strong>Sursa:</strong> ${i.source}</p>` : ""}
         ${i.digitalSource ? `<p><strong>Sursa digitală:</strong> ${i.digitalSource} · <a class="link" href="${i.sourceUrl}" target="_blank" rel="noopener">Document integral</a></p>` : ""}
-        ${i.people.length ? `<div class="people">Alături de ${i.people.map(personLink).join(", ")}</div>` : ""}
+        ${i.type !== "Presă" && i.people.length ? `<div class="people">Alături de ${i.people.map(personLink).join(", ")}</div>` : ""}
       </div>
     </article>`).join("");
 
